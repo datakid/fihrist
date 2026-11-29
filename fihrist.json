@@ -1,8 +1,8 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 12,
-  "updated": "2026-11-27",
+  "revision": 13,
+  "updated": "2026-11-29",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
     { "id": "tools", "ar": "الأدوات", "en": "Tools", "icon": "calc" },
@@ -96,9 +96,15 @@
       "ar": "الخطة", "en": "Planner", "dar": "توليد خطة مرور دورية", "den": "Recurring visit schedule",
       "aliases": ["el-khetta", "khetta", "plan", "kheta"], "def": 0,
       "variants": [
-        { "id": "express", "ar": "السريع", "en": "Express", "aliases": ["sare3", "saree3", "quick", "rushed"], "url": "https://rushed-plan.vercel.app/" },
-        { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "complete"], "url": "https://plan-maker-tan.vercel.app/" },
-        { "id": "alt", "ar": "بديل", "en": "Alt", "url": "https://alt-plan-maker.vercel.app/" }
+        { "id": "full", "ar": "صانع الخطة", "en": "Plan Maker", "aliases": ["planmaker", "plan maker", "full", "kamel", "complete"], "url": "https://plan-maker-tan.vercel.app/" },
+        { "id": "alt", "ar": "كودنس", "en": "Codence", "aliases": ["cadence", "alt"], "url": "https://alt-plan-maker.vercel.app/" }
+      ] },
+    { "id": "mishwar", "group": "tools", "pigment": "tyrian", "since": "2026-11-29",
+      "ar": "مشوار", "en": "Mishwar", "dar": "توليد خطة مرور سريعة", "den": "Quick visit schedule",
+      "aliases": ["mishwar", "mashwar", "rushed", "quick plan", "express", "sare3", "saree3", "سريعة"], "def": 0,
+      "variants": [
+        { "id": "main", "ar": "الخطة السريعة", "en": "Rushed Plan", "aliases": ["rushed plan", "quick", "main"], "url": "https://rushed-plan.vercel.app/" },
+        { "id": "lite", "ar": "خفيف", "en": "Lite", "aliases": ["light", "khafif", "rushed plan lite"], "url": "https://rushed-plan-lite.vercel.app/" }
       ] },
     { "id": "criteria-builder", "group": "tools", "pigment": "madder", "since": "2026-09-26",
       "ar": "بناء المعايير", "en": "Criteria Builder", "dar": "بناء معايير التقييم والترتيب", "den": "Scoring and ranking criteria",
