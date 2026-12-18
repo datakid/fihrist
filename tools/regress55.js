@@ -96,7 +96,7 @@ var LIVE = [
   { q: 'contracted entities xlsx csv', top: 'entity-tracker', vid: 'alt' },
   { q: 'https://entity-viewer.vercel.app/', top: 'entity-tracker', vid: 'alt' },
   { q: 'https://waymark-hazel.vercel.app/#route', top: 'criteria-builder', vid: 'waymark' },
-  { q: 'platen-2zj1', top: 'platen' },
+  { q: 'platen-five', top: 'platen' },
   { q: '#practice', exact: ['typing-practice', 'platen', 'reaction-time'] },
   { q: '#التدريب', exact: ['typing-practice', 'platen', 'reaction-time'] },
   { q: 'typing', top: 'typing-practice' },

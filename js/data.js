@@ -1,7 +1,7 @@
 window.FIHRIST_SEED = {
   "format": "fihrist/5",
-  "revision": 16,
-  "updated": "2026-12-11",
+  "revision": 17,
+  "updated": "2026-12-18",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
     { "id": "tools", "ar": "الأدوات", "en": "Tools", "icon": "calc" },
@@ -130,7 +130,7 @@ window.FIHRIST_SEED = {
       "aliases": ["pq", "power query", "powerquery", "power query manager", "excel tools", "quoin", "queries", "m language", "باور كويري", "استعلامات", "أدوات إكسل", "ادوات اكسل", "كوين"], "def": 0,
       "variants": [
         { "id": "main", "ar": "كوين", "en": "Quoin", "aliases": ["quoin", "power query manager", "main", "كوين", "الرئيسي"], "url": "https://power-query-manager.vercel.app/" },
-        { "id": "seam", "ar": "سيم", "en": "Seam", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"], "url": "https://seam-1esq.vercel.app/" }
+        { "id": "seam", "ar": "سيم", "en": "Seam", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"], "url": "https://seam-pink.vercel.app/" }
       ] },
     { "id": "randomizer", "group": "tools", "pigment": "malachite", "since": "2026-11-16",
       "ar": "مولد ارقام عشوائية", "en": "Randomizer", "dar": "كلمات مرور وجداول واختيار ونرد وأرقام عشوائية", "den": "Passwords, tables, picks, dice and random numbers",
@@ -142,7 +142,7 @@ window.FIHRIST_SEED = {
     { "id": "typing-practice", "group": "practice", "pigment": "orpiment", "url": "https://typing-practice-wine-eta.vercel.app/", "since": "2026-10-17",
       "ar": "تمرين الكتابة", "en": "Typing Practice", "dar": "تدريب على الكتابة بلوحة المفاتيح", "den": "Keyboard typing practice",
       "aliases": ["tamreen el-kitaba", "tadreeb", "tadreeb kitaba", "typing", "typing practice", "typing test", "tarq", "keyboard", "kitaba", "تدريب", "تدريب كتابة", "كتابة", "تمرين", "طرق"] },
-    { "id": "platen", "group": "practice", "pigment": "verdigris", "url": "https://platen-2zj1.vercel.app/#/t/python/values-types/assignment/a", "since": "2026-11-09",
+    { "id": "platen", "group": "practice", "pigment": "verdigris", "url": "https://platen-five.vercel.app/", "since": "2026-11-09",
       "ar": "بلاتن", "en": "Platen", "dar": "تدريب على البرمجة", "den": "Coding practice",
       "aliases": ["coding", "programming", "code", "practice", "exercises", "python", "py", "javascript", "js", "typescript", "ts", "java", "c", "cpp", "c++", "csharp", "c#", "go", "golang", "rust", "sql", "bash", "shell", "html", "css", "php", "ruby", "kotlin", "swift", "dart", "lua", "r", "matlab", "scala", "perl", "haskell", "برمجة", "كود", "تمارين", "تدريب", "بايثون", "جافاسكريبت", "جافا", "تايب سكريبت", "سي", "سي شارب", "جو", "راست", "اس كيو ال"] },
     { "id": "reaction-time", "group": "practice", "pigment": "tyrian", "since": "2026-11-09",
@@ -194,9 +194,9 @@ window.FIHRIST_SEED = {
       "ar": "المتجر", "en": "Store", "dar": "تنزيل التطبيقات بكل إصداراتها", "den": "App downloads, every version",
       "aliases": ["store", "shelf", "downloads", "releases", "versions", "polars", "polars desktop", "matgar", "tanzeel", "متجر", "تنزيل", "تنزيلات", "إصدارات"] },
 
-    { "id": "paper", "group": "print", "pigment": "bone", "url": "https://el-messiry.netlify.app/",
-      "ar": "ورقة", "en": "Paper", "dar": "جزء من أدوات الطباعة", "den": "Part of the print toolset",
-      "aliases": ["waraqa", "paper", "warqa", "print", "tebaa"] },
+    { "id": "lawha", "group": "print", "pigment": "lapis", "url": "https://lawha-umber.vercel.app/", "since": "2026-12-18",
+      "ar": "لوحة", "en": "Lawha", "dar": "تحويل النص إلى مستندات وجداول وشرائح وPDF", "den": "Turn text into documents, spreadsheets, slides and PDF",
+      "aliases": ["lawha", "lawhah", "louha", "text to files", "converter", "docx", "pptx", "slides", "لوحة", "تحويل النص", "مستند", "شرائح", "print", "tebaa"] },
     { "id": "thread", "group": "print", "pigment": "madder", "url": "https://willowy-centaur-417620.netlify.app/",
       "ar": "خيط", "en": "Thread", "dar": "جزء من أدوات الطباعة", "den": "Part of the print toolset",
       "aliases": ["khait", "thread", "kheit", "print", "tebaa"] },

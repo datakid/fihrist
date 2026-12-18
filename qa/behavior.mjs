@@ -149,7 +149,7 @@ T('description search: guess band, URL host highlight, group scope, unmatched UR
   eq((await order(p))[0], 'font-maker', 'description top result');
   await p.fill('#seek', '@netlify');
   await p.waitForTimeout(500);
-  eq((await order(p)).length, 4, '@netlify rows');
+  eq((await order(p)).length, 3, '@netlify rows');
   ok(await p.evaluate(() => CSS.highlights && CSS.highlights.size >= 0), 'highlight api');
   await p.fill('#seek', '#print font');
   await p.waitForTimeout(500);
