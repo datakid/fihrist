@@ -8,7 +8,7 @@ window.F.STR = {
     open: 'فتح', newTab: 'تبويب جديد', copy: 'نسخ الرابط', share: 'مشاركة', pin: 'تثبيت', unpin: 'إلغاء التثبيت', deep: 'رابط مباشر للفهرست',
     versions: 'النسخة', pinned: 'تم التثبيت', unpinned: 'أُلغي التثبيت', undo: 'تراجع', closedToast: 'هذه الأداة مغلقة حاليًا', newTabToast: 'فُتحت في تبويب جديد',
     more: 'إجراءات', clear: 'مسح البحث', of: 'من', tools: 'أداة', opened: 'فُتحت', times: 'مرة', lastUsed: 'آخر استخدام', never: 'لم تُفتح بعد',
-    settings: 'الإعدادات', keys: 'الاختصارات', appearance: 'المظهر', density: 'الكثافة', cozy: 'مريح', compact: 'مضغوط',
+    settings: 'الإعدادات', keys: 'الاختصارات', appearance: 'المظهر', density: 'الكثافة', cozy: 'مريح', compact: 'مضغوط', view: 'طريقة العرض', viewCards: 'بطاقات', viewList: 'قائمة', sound: 'صوت الأوتار',
     openIn: 'فتح الأدوات في', sameTab: 'نفس التبويب', otherTab: 'تبويب جديد',
     data: 'البيانات', source: { seed: 'مدمجة', remote: 'fihrist.json', file: 'ملف مستورد', cache: 'محفوظة' }, revision: 'المراجعة',
     checkUpdate: 'البحث عن تحديث', importFile: 'استيراد ملف', exportData: 'تصدير البيانات', resetData: 'العودة للبيانات المدمجة',
@@ -19,22 +19,23 @@ window.F.STR = {
     newData: 'تحديث متاح', apply: 'تطبيق', offline: 'غير متصل', online: 'عاد الاتصال',
     k: [['/', '⌘K', 'بحث'], ['↑', '↓', 'تنقّل'], ['←', '→', 'التنقّل بين البطاقات'], ['⌥', '← →', 'تبديل النسخة'], ['↵', '', 'فتح'], ['⌘', '↵', 'تبويب جديد'], ['⇧', '↵', 'الإجراءات'],
       ['⌥', 'P', 'تثبيت'], ['⌥', 'C', 'نسخ الرابط'], ['1–9', '', 'قفز بالرقم (خارج خانة البحث)'], ['⌥', '1–9', 'تبويب حسب الترتيب'], ['?', '', 'الاختصارات'], ['Tab', '', 'البحث داخل قالب رابط'], ['@', '', 'بحث بالموقع'], ['#', '', 'حصر في مجموعة'], ['>', '', 'أوامر'], ['Esc', '', 'مسح / إغلاق'],
-      ['>', '', 'الأوامر'], ['g', 'حرف', 'فتح الأداة بالاختصار'], ['⌥', 'S', 'إظهار أو إخفاء «اليوم»'], ['⌥', 'T', 'تبديل المظهر'], ['⌥', 'L', 'تبديل اللغة']],
+      ['>', '', 'الأوامر'], ['g', 'حرف', 'فتح الأداة بالاختصار'], ['⌥', 'S', 'إظهار أو إخفاء «اليوم»'], ['⌥', 'V', 'بطاقات أو قائمة'], ['⌥', 'T', 'تبديل المظهر'], ['⌥', 'L', 'تبديل اللغة']],
     shelfTitle: 'اليوم', shelfHide: 'إخفاء', shelfHidden: 'تم إخفاء «اليوم»', shelfShow: 'إظهار «اليوم»',
     behaviour: 'السلوك', prefs: 'التفضيلات', motion: 'الحركة', motionAuto: 'تلقائي', motionReduced: 'مخففة',
     commands: 'الأوامر', cmdHint: 'اكتب ‎>‎ للأوامر', cmdDone: 'تم',
     qr: 'رمز QR', back: 'رجوع', scopeAll: 'كل الأقسام', swNew: 'نسخة جديدة من فهرست', reload: 'إعادة التحميل',
-    whatsNewTitle: 'الجديد في الإصدار ٥٫٦', whatsNewToast: 'فهرست ٥٫٦ · ختم لكل أداة', see: 'عرض', last14: 'آخر ١٤ يومًا',
+    whatsNewTitle: 'الجديد في الإصدار ٧', whatsNewToast: 'فهرست ٧ · ورق وأوتار', see: 'عرض', last14: 'آخر ١٤ يومًا',
     gHint: 'g… اضغط حرف الأداة', current: 'الحالي', on: 'مفعّل', off: 'متوقف', langName: { ar: 'العربية', en: 'الإنجليزية' },
     qrScan: 'امسح الرمز لفتح الرابط على هاتفك', qrLong: 'الرابط أطول من أن يُرمَّز', guess: 'أقرب تطابق للوصف', mine: 'روابطي', mineAdd: 'إضافة رابط', mineImport: 'استيراد ملف', mineTplX: 'قالب Excel', mineTplC: 'قالب CSV', mineExX: 'تصدير Excel', mineExC: 'تصدير CSV', mineExJ: 'تصدير JSON', mineClear: 'حذف كل روابطي', mineEdit: 'تعديل', mineDel: 'حذف', openLink: 'فتح هذا الرابط', addLink: 'إضافة إلى روابطي',
-    whatsNew: ['لكل أداة ختم مرسوم خصيصًا لها من شكل ختم فهرست', 'روابطك الشخصية تأخذ ختمًا بأول حرف من اسمها', 'نقاط الفهرس تصل الوصف بالموقع في كل سطر', 'الخطوط محفوظة داخل التطبيق وتعمل دون اتصال', 'البحث والاختصارات وبياناتك كما هي'],
+    whatsNew: ['لكل أداة لوحة من الورق المقصوص بلونها', 'الخطوط الملونة صارت أوتارًا تهتز تحت المؤشر، ولها صوت تفعّله من الإعدادات', 'عرض القائمة بجانب البطاقات، والتبديل بـ ⌥V', 'قسمان جديدان: أدوات المطورين والترفيه', 'بياناتك وروابطك واختصاراتك كما هي'],
     cmd: {
       'theme.system': 'المظهر: تلقائي', 'theme.light': 'المظهر: فاتح', 'theme.dark': 'المظهر: داكن', 'lang.toggle': 'اللغة: تبديل',
       'density.cozy': 'الكثافة: مريح', 'density.compact': 'الكثافة: مضغوط', 'open.same': 'الفتح: نفس التبويب', 'open.new': 'الفتح: تبويب جديد',
       'shelf.toggle': 'إظهار أو إخفاء «اليوم»', 'motion.auto': 'الحركة: تلقائي', 'motion.reduced': 'الحركة: مخففة',
       'data.check': 'البيانات: البحث عن تحديث', 'data.import': 'البيانات: استيراد ملف', 'data.export': 'البيانات: تصدير', 'data.revert': 'البيانات: العودة للمدمجة',
       'mine.add': 'روابطي: إضافة رابط', 'mine.import': 'روابطي: استيراد ملف', 'mine.template': 'روابطي: تنزيل القالب', 'mine.export': 'روابطي: تصدير',
-      'prefs.export': 'التفضيلات: نسخ احتياطي', 'prefs.import': 'التفضيلات: استعادة', 'history.clear': 'السجل: مسح', 'keys.show': 'عرض الاختصارات', 'whatsnew.show': 'الجديد في الإصدار ٥٫٦'
+      'prefs.export': 'التفضيلات: نسخ احتياطي', 'prefs.import': 'التفضيلات: استعادة', 'history.clear': 'السجل: مسح', 'view.cards': 'العرض: بطاقات', 'view.list': 'العرض: قائمة', 'sound.toggle': 'صوت الأوتار: تشغيل أو إيقاف',
+      'keys.show': 'عرض الاختصارات', 'whatsnew.show': 'الجديد في الإصدار ٧'
     }
   },
   en: {
@@ -46,7 +47,7 @@ window.F.STR = {
     open: 'Open', newTab: 'New tab', copy: 'Copy link', share: 'Share', pin: 'Pin', unpin: 'Unpin', deep: 'Fihrist deep link',
     versions: 'Version', pinned: 'Pinned', unpinned: 'Unpinned', undo: 'Undo', closedToast: 'This tool is closed for now', newTabToast: 'Opened in a new tab',
     more: 'Actions', clear: 'Clear search', of: 'of', tools: 'tools', opened: 'Opened', times: '×', lastUsed: 'Last used', never: 'Not opened yet',
-    settings: 'Settings', keys: 'Shortcuts', appearance: 'Appearance', density: 'Density', cozy: 'Cozy', compact: 'Compact',
+    settings: 'Settings', keys: 'Shortcuts', appearance: 'Appearance', density: 'Density', cozy: 'Cozy', compact: 'Compact', view: 'View', viewCards: 'Cards', viewList: 'List', sound: 'String sound',
     openIn: 'Open tools in', sameTab: 'Same tab', otherTab: 'New tab',
     data: 'Data', source: { seed: 'Built-in', remote: 'fihrist.json', file: 'Imported file', cache: 'Cached' }, revision: 'Revision',
     checkUpdate: 'Check for update', importFile: 'Import JSON file', exportData: 'Export data', resetData: 'Revert to built-in data',
@@ -57,22 +58,23 @@ window.F.STR = {
     newData: 'Update available', apply: 'Apply', offline: 'Offline', online: 'Back online',
     k: [['/', '⌘K', 'Search'], ['↑', '↓', 'Browse'], ['←', '→', 'Move across cards'], ['⌥', '← →', 'Switch version'], ['↵', '', 'Open'], ['⌘', '↵', 'New tab'], ['⇧', '↵', 'Actions'],
       ['⌥', 'P', 'Pin'], ['⌥', 'C', 'Copy link'], ['1–9', '', 'Jump by folio (outside the search box)'], ['⌥', '1–9', 'Tab by position'], ['?', '', 'Shortcuts'], ['Tab', '', 'Search inside a link template'], ['@', '', 'Search by host'], ['#', '', 'Limit to a group'], ['>', '', 'Commands'], ['Esc', '', 'Clear / close'],
-      ['>', '', 'Commands'], ['g', 'key', 'Open tool by hotkey'], ['⌥', 'S', 'Show or hide Today'], ['⌥', 'T', 'Cycle theme'], ['⌥', 'L', 'Toggle language']],
+      ['>', '', 'Commands'], ['g', 'key', 'Open tool by hotkey'], ['⌥', 'S', 'Show or hide Today'], ['⌥', 'V', 'Cards or list'], ['⌥', 'T', 'Cycle theme'], ['⌥', 'L', 'Toggle language']],
     shelfTitle: 'Today', shelfHide: 'Hide', shelfHidden: 'Today shelf hidden', shelfShow: 'Show Today shelf',
     behaviour: 'Behaviour', prefs: 'Preferences', motion: 'Motion', motionAuto: 'Auto', motionReduced: 'Reduced',
     commands: 'Commands', cmdHint: 'Type > for commands', cmdDone: 'Done',
     qr: 'QR code', back: 'Back', scopeAll: 'All sections', swNew: 'New version of Fihrist', reload: 'Reload',
-    whatsNewTitle: "What's new in v5.6", whatsNewToast: 'Fihrist 5.6 · a seal for every tool', see: 'See', last14: 'Last 14 days',
+    whatsNewTitle: "What's new in v7", whatsNewToast: 'Fihrist 7 · paper and strings', see: 'See', last14: 'Last 14 days',
     gHint: 'g… press a tool key', current: 'Current', on: 'On', off: 'Off', langName: { ar: 'Arabic', en: 'English' },
     qrScan: 'Scan to open this link on your phone', qrLong: 'This link is too long for a QR code', guess: 'Best match for your description', mine: 'My links', mineAdd: 'Add link', mineImport: 'Import file', mineTplX: 'Excel template', mineTplC: 'CSV template', mineExX: 'Export Excel', mineExC: 'Export CSV', mineExJ: 'Export JSON', mineClear: 'Remove all my links', mineEdit: 'Edit', mineDel: 'Delete', openLink: 'Open this link', addLink: 'Add to My links',
-    whatsNew: ['Every tool has its own seal, drawn to match the Fihrist seal', 'Your personal links get a seal with their first letter', 'Index dots lead from each description to its host', 'Fonts ship with the app and work offline', 'Search, shortcuts and your data are unchanged'],
+    whatsNew: ['Every tool has its own cut-paper artwork in its own colour', 'The coloured lines are now strings that vibrate under the pointer, with sound you can turn on in Settings', 'A list view sits beside the cards; switch with ⌥V', 'Two new sections: Developer and Entertainment', 'Your data, links and shortcuts are unchanged'],
     cmd: {
       'theme.system': 'Theme: Auto', 'theme.light': 'Theme: Light', 'theme.dark': 'Theme: Dark', 'lang.toggle': 'Language: Switch',
       'density.cozy': 'Density: Cozy', 'density.compact': 'Density: Compact', 'open.same': 'Open in: Same tab', 'open.new': 'Open in: New tab',
       'shelf.toggle': 'Show or hide Today shelf', 'motion.auto': 'Motion: Auto', 'motion.reduced': 'Motion: Reduced',
       'data.check': 'Data: Check for update', 'data.import': 'Data: Import file', 'data.export': 'Data: Export', 'data.revert': 'Data: Revert to built-in',
       'mine.add': 'My links: Add a link', 'mine.import': 'My links: Import a file', 'mine.template': 'My links: Download the template', 'mine.export': 'My links: Export',
-      'prefs.export': 'Preferences: Back up', 'prefs.import': 'Preferences: Restore', 'history.clear': 'History: Clear', 'keys.show': 'Show shortcuts', 'whatsnew.show': "What's new in v5.6"
+      'prefs.export': 'Preferences: Back up', 'prefs.import': 'Preferences: Restore', 'history.clear': 'History: Clear', 'view.cards': 'View: Cards', 'view.list': 'View: List', 'sound.toggle': 'String sound: On or off',
+      'keys.show': 'Show shortcuts', 'whatsnew.show': "What's new in v7"
     }
   }
 };

@@ -155,7 +155,7 @@ F.hostLabel = function (h, max) {
   return label.slice(0, max - 1).replace(/[-.]+$/, '') + '\u2026';
 };
 function buildRow(d) {
-  var li = el('li', d.variants ? 'row row--v' : 'row'); li.setAttribute('role', 'presentation'); li.dataset.id = d.id; li.style.setProperty('--pigment', d.pig);
+  var li = el('li', (d.variants ? 'row row--v' : 'row') + ' pg-' + d.pigment); li.setAttribute('role', 'presentation'); li.dataset.id = d.id; li.style.setProperty('--pigment', d.pig);
   var a = el('a', 'row-link', li); a.id = 'opt-' + d.id; a.tabIndex = -1; a.draggable = false; a.rel = 'noopener'; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
   var folio = el('span', 'folio', a); folio.setAttribute('aria-hidden', 'true');
   var mark = el('span', 'mark', a); mark.setAttribute('aria-hidden', 'true');
@@ -376,6 +376,7 @@ F.render = function (opts) {
     }
     if (F.eng && rows[F.eng.id]) F.syncHrefs(rows[F.eng.id]);
   }
+  listEl.dataset.q = hasQ ? '1' : '';
   listEl.dataset.mode = F.lastOut && F.lastOut.mode ? F.lastOut.mode : '';
   var nodes = [], shown = {};
   seq.forEach(function (y) {
@@ -740,7 +741,6 @@ function renderShelf() {
     var d = BY_ID[id], tg = target(d), cell = el('div', 'shelf__cell', shelfTrack); cell.setAttribute('role', 'listitem');
     var b = el('a', 'card', cell); b.draggable = false; b.rel = 'noopener'; b.dataset.id = id; b.style.setProperty('--pigment', d.pig);
     var ch = F.hrefOf(d); if (ch) b.setAttribute('href', ch);
-    el('span', 'card__ghost', b, F.seal(d)).setAttribute('aria-hidden', 'true');
     el('span', 'card__sw', b, F.seal(d)).setAttribute('aria-hidden', 'true');
     if (isPinned(id)) el('span', 'card__pin', b, svg('pinF')).setAttribute('aria-hidden', 'true');
     el('span', 'card__title', b).textContent = L(d);
