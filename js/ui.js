@@ -46,7 +46,9 @@ function openLinkHandler(r, forceTab) {
     F.openTool(r, null);
   };
 }
-function head(title, sub, pig, flag) {
+function head(title, sub, pig, flag, d) {
+  var dot = $('sheet-dot');
+  dot.classList.toggle('has-seal', !!d); dot.innerHTML = d ? F.seal(d) : '';
   sheetPanel.style.setProperty('--pigment', pig || 'var(--seal)');
   $('sheet-title').textContent = title;
   $('sheet-host').textContent = sub || '';
@@ -166,7 +168,7 @@ function spark(d, parent) {
 function toolSheet(r) {
   var d = r.d, s = T(), tg = F.target(d, r.matchV);
   sheetRow = r;
-  head(L(d), tg.closed ? s.closed : tg.host, d.pig, tg.closed ? s.closed : (d.isNew ? s.isNew : ''));
+  head(L(d), tg.closed ? s.closed : tg.host, d.pig, tg.closed ? s.closed : (d.isNew ? s.isNew : ''), d);
   flagEl.classList.toggle('flag--closed', tg.closed);
   var desc = el('p', 'sheet__desc', sheetBody); desc.textContent = F.descOf(d, tg);
   if (d.variants) {
@@ -228,7 +230,7 @@ function pickVariant(r, v) {
 function qrView(r) {
   var s = T(), tg = F.target(r.d, r.matchV), svgEl = F.qr.svg(tg.url);
   if (!svgEl) { F.toast(s.qrLong); return; }
-  head(L(r.d), s.qr, r.d.pig);
+  head(L(r.d), s.qr, r.d.pig, '', r.d);
   flagEl.hidden = true;
   var back = act(el('div', 'actions actions--back', sheetBody), s.back, 'back', function () { toolSheet(r); slideSegs(); var f = sheetBody.querySelector('.act--primary'); if (f && F.canHover) f.focus({ preventScroll: true }); }, 'act--wide');
   back.classList.toggle('flip-icon', root.dir === 'rtl');
@@ -389,7 +391,6 @@ var A = F.actions = {
   cycleTheme: function () { store.theme = store.theme === 'system' ? 'light' : store.theme === 'light' ? 'dark' : 'system'; F.persist(); F.themeSwitch(F.paintTheme, $('theme-btn')); },
   toggleLang: function () {
     store.lang = store.lang === 'ar' ? 'en' : 'ar';
-    if (store.lang === 'en') ensureLatin();
     F.persist(); F.fadeSwap(function () { F.paintChrome(); F.render({ instant: true }); });
   },
   setDensity: function (v) { store.density = v; F.persist(); root.setAttribute('data-density', v); requestAnimationFrame(F.recaret); },
@@ -612,22 +613,12 @@ F.paintTheme = function () {
 };
 if (mq.addEventListener) mq.addEventListener('change', function () { if (store.theme === 'system') F.paintTheme(); });
 themeBtn.addEventListener('click', A.cycleTheme);
-var latin = false;
-function ensureLatin() {
-  if (latin) return; latin = true;
-  var href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,400..620,1&family=Newsreader:opsz,wght@6..72,300..700&display=swap';
-  var l = document.createElement('link'); l.rel = 'preload'; l.as = 'style';
-  l.onload = function () { l.onload = null; l.rel = 'stylesheet'; };
-  l.href = href;
-  document.head.appendChild(l);
-  var ns = document.createElement('noscript'), nl = document.createElement('link'); nl.rel = 'stylesheet'; nl.href = href; ns.appendChild(nl); document.head.appendChild(ns);
-}
 F.paintChrome = function () {
   var s = T();
   root.lang = store.lang; root.dir = store.lang === 'ar' ? 'rtl' : 'ltr';
   root.setAttribute('data-density', store.density);
   document.title = store.lang === 'ar' ? 'فهرست — Fihrist' : 'Fihrist — فهرست';
-  $('wordmark-text').textContent = s.wordmark;
+  F.setText($('wordmark-text'), s.wordmark);
   $('brand-sub').textContent = (store.lang === 'ar' ? 'FIHRIST' : 'فهرست\u200E') + ' · ' + F.DATA.length + ' TOOLS · R' + F.doc.revision;
   langBtn.textContent = s.lang; langBtn.setAttribute('aria-label', s.lang + ' — ' + s.langAria);
   $('settings-btn').setAttribute('aria-label', s.settings); $('settings-btn').title = s.settings;
@@ -643,13 +634,13 @@ langBtn.addEventListener('click', A.toggleLang);
 $('settings-btn').addEventListener('click', F.openSettings);
 $('foot-settings').addEventListener('click', F.openSettings);
 $('foot-keys').addEventListener('click', F.openKeys);
-F.refreshAll = function () { if (store.lang === 'en') ensureLatin(); F.setDoc(F.doc, F.docSrc); F.paintChrome(); F.render({ instant: true }); };
+F.refreshAll = function () { F.setDoc(F.doc, F.docSrc); F.paintChrome(); F.render({ instant: true }); };
 var hintEl = $('seek-hint'), seekFieldEl = $('seek-field'), hintI = 0, hintT = 0;
 function startHints() {
   clearInterval(hintT);
   var s = T();
   hintI = 0;
-  hintEl.textContent = s.hints[0];
+  F.setText(hintEl, s.hints[0]);
   hintEl.classList.remove('is-swap');
   seekFieldEl.classList.toggle('has-hint', M.ok() && !!s.hints);
   if (!M.ok() || !s.hints) return;
@@ -661,7 +652,6 @@ function startHints() {
 }
 function applyExternal() {
   pendingExternal = false;
-  if (store.lang === 'en') ensureLatin();
   M.apply(); F.paintChrome(); F.render({ instant: true });
 }
 if (F.perf) {
@@ -731,7 +721,6 @@ F.onMineExternal = function () {
   if (keep && F.rows[keep] && F.order().indexOf(F.rows[keep]) !== -1) F.setActive(F.rows[keep], { noScroll: true });
 };
 var init = F.loadInitial();
-if (store.lang === 'en') ensureLatin();
 F.setDoc(init.doc, init.src);
 F.paintChrome();
 try {
@@ -739,13 +728,16 @@ try {
   if (t0 && F.tabList().some(function (x) { return x.id === t0; })) { store.tab = t0; F.renderTabs(); }
   if (q0) seekEl.value = q0;
 } catch (e) {}
-F.render({ instant: true, animate: M.ok() });
+F.render({ instant: true, noFlip: true });
 document.body.classList.remove('is-booting');
 (function () {
   var sealEl = document.querySelector('.seal'), seen = false;
   try { seen = sessionStorage.getItem('fihrist:settled') === '1'; sessionStorage.setItem('fihrist:settled', '1'); } catch (e) {}
   if (sealEl && !seen && M.ok()) {
     sealEl.classList.add('is-settling');
+    F.order().slice(0, 9).forEach(function (r, i) {
+      if (r.mark) r.mark.animate([{ transform: 'scale(.72)' }, { transform: 'none' }], { duration: 620, delay: i * 28, easing: M.SPRING, fill: 'backwards' });
+    });
     setTimeout(function () { sealEl.classList.remove('is-settling'); }, 700);
   }
   if ((navigator.hardwareConcurrency || 8) <= 6) {

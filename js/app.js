@@ -4,7 +4,7 @@ var F = window.F, store = F.store, svg = F.svg, M = F.motion;
 var $ = F.$ = function (id) { return document.getElementById(id); };
 var root = document.documentElement, indexEl = $('index'), listEl = $('listbox'), caretEl = $('caret');
 var seekEl = $('seek'), seekFieldEl = $('seek-field'), countEl = $('seek-count'), tabsEl = $('tabs'), scopeEl = $('seek-scope'), tabsInk = $('tabs-ink');
-var liveEl = $('live'), toastEl = $('toast'), toastBody = $('toast-body'), plateEl = $('plate'), plateFill = $('plate-fill'), plateTitle = $('plate-title');
+var liveEl = $('live'), toastEl = $('toast'), toastBody = $('toast-body'), plateEl = $('plate'), plateFill = $('plate-fill'), plateTitle = $('plate-title'), plateSeal = $('plate-seal');
 var shelfEl = $('shelf'), shelfTrack = $('shelf-track'), shelfTitle = $('shelf-title'), shelfHide = $('shelf-hide');
 F.perf = /[?&]perf=1/.test(location.search);
 Object.defineProperty(F, 'reduceMotion', { get: function () { return !M.ok(); } });
@@ -100,10 +100,16 @@ var viewIO = 'IntersectionObserver' in window ? new IntersectionObserver(functio
     if (e.isIntersecting) {
       inView.add(e.target);
       var rr = e.target._row;
+      if (rr) mountSeal(rr);
       if (rr && rr.inkStale) { rr.inkStale = false; placeInk(rr); }
     } else inView.delete(e.target);
   });
 }, { rootMargin: '100% 0px 100% 0px' }) : null;
+function mountSeal(r) {
+  var k = F.sealKey(r.d);
+  if (r.sealKey === k) return;
+  r.sealKey = k; r.mark.innerHTML = F.seal(r.d);
+}
 function inkAllowed(r) {
   if (!viewIO || inView.has(r.li)) return true;
   if (!ioReady) return ++inkBoot <= 30;
@@ -149,9 +155,10 @@ F.hostLabel = function (h, max) {
   return label.slice(0, max - 1).replace(/[-.]+$/, '') + '\u2026';
 };
 function buildRow(d) {
-  var li = el('li', 'row'); li.setAttribute('role', 'presentation'); li.dataset.id = d.id; li.style.setProperty('--pigment', d.pig);
+  var li = el('li', d.variants ? 'row row--v' : 'row'); li.setAttribute('role', 'presentation'); li.dataset.id = d.id; li.style.setProperty('--pigment', d.pig);
   var a = el('a', 'row-link', li); a.id = 'opt-' + d.id; a.tabIndex = -1; a.draggable = false; a.rel = 'noopener'; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false');
-  var folio = el('span', 'folio', a); folio.setAttribute('aria-hidden', 'true'); el('span', 'mark', a).setAttribute('aria-hidden', 'true');
+  var folio = el('span', 'folio', a); folio.setAttribute('aria-hidden', 'true');
+  var mark = el('span', 'mark', a); mark.setAttribute('aria-hidden', 'true');
   var body = el('span', 'body', a), tl = el('span', 'title-line', body);
   var title = el('span', 'title', tl), vtag = d.variants ? el('span', 'vtag', tl) : null, flag = el('span', 'flag', tl), tpl = el('span', 'tpl', tl);
   tpl.hidden = true; tpl.textContent = '{q}'; tpl.setAttribute('aria-hidden', 'true');
@@ -159,7 +166,7 @@ function buildRow(d) {
   tl.insertAdjacentHTML('beforeend', svg('pinF', 'pinmark'));
   var meta = el('span', 'meta', body), why = el('span', 'why', meta), desc = el('span', 'desc', meta), host = el('span', 'host', meta);
   why.hidden = true;
-  var r = { d: d, li: li, link: a, folio: folio, title: title, vtag: vtag, flag: flag, tpl: tpl, why: why, desc: desc, host: host, chips: {}, sig: null, jobs: [], matchV: null, anim: null };
+  var r = { d: d, li: li, link: a, folio: folio, mark: mark, sealKey: '', title: title, vtag: vtag, flag: flag, tpl: tpl, why: why, desc: desc, host: host, chips: {}, sig: null, jobs: [], matchV: null, anim: null };
   li._r = r;
   if (d.variants) {
     var chips = el('span', 'chips', body); chips.setAttribute('role', 'group');
@@ -200,6 +207,7 @@ F.paintRow = paintRow;
 function paintRow(r) {
   var d = r.d, s = T(), tg = target(d, r.matchV);
   setText(r.folio, num(d.folio, 2));
+  if (r.sealKey) mountSeal(r);
   r.why.hidden = true; setText(r.why, '');
   setText(r.title, L(d));
   setText(r.desc, descOf(d, tg));
@@ -358,6 +366,7 @@ F.render = function (opts) {
       x = seq[i];
       if (!x.row) continue;
       r = x.row;
+      if (i < 14 || !viewIO) mountSeal(r);
       var hk = r.jobs.map(function (j) { return j.k + ':' + j.rg.join(','); }).join('|');
       var sg = sigOf(r, hk), fresh = sg !== r.sig;
       if (fresh) { paintRow(r); r.sig = sg; }
@@ -568,7 +577,8 @@ F.openTool = function (r, v, mode, fromEl) {
   remember(d, tg.v); committing = true;
   F.closeSheet(true);
   setText(plateTitle, L(d) + (tg.v ? ' — ' + L(tg.v) : ''));
-  plateEl.style.setProperty('--plate', d.pig);
+  plateEl.style.setProperty('--plate', d.pig); plateEl.style.setProperty('--pigment', d.pig);
+  plateSeal.innerHTML = F.seal(d);
   if (!M.ok()) { location.href = dest; armPlateGuard(); return; }
   lastFrom = insetFor((fromEl || r.link).getBoundingClientRect());
   var items = Array.prototype.slice.call(listEl.querySelectorAll('.row-link, .band'));
@@ -762,7 +772,8 @@ function renderShelf() {
     var d = BY_ID[id], tg = target(d), cell = el('div', 'shelf__cell', shelfTrack); cell.setAttribute('role', 'listitem');
     var b = el('a', 'card', cell); b.draggable = false; b.rel = 'noopener'; b.dataset.id = id; b.style.setProperty('--pigment', d.pig);
     var ch = F.hrefOf(d); if (ch) b.setAttribute('href', ch);
-    el('span', 'card__sw', b, svg((GMETA[d.group] || {}).icon || 'box')).setAttribute('aria-hidden', 'true');
+    el('span', 'card__ghost', b, F.seal(d)).setAttribute('aria-hidden', 'true');
+    el('span', 'card__sw', b, F.seal(d)).setAttribute('aria-hidden', 'true');
     if (isPinned(id)) el('span', 'card__pin', b, svg('pinF')).setAttribute('aria-hidden', 'true');
     el('span', 'card__title', b).textContent = L(d);
     var vl = el('span', 'card__v', b); if (tg.v) vl.textContent = L(tg.v); else vl.hidden = true;

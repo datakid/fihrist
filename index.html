@@ -9,20 +9,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="فهرست">
-<script>try{var s=JSON.parse(localStorage.getItem('fihrist:v5')||localStorage.getItem('fihrist:v4')||localStorage.getItem('fihrist:v3')||localStorage.getItem('fihrist:v2')||'{}'),l=s.lang||'ar',th=s.theme||'system',d=document.documentElement;if(s.motion==='reduced')d.setAttribute('data-motion','reduced');if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add('no-glass');d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.setAttribute('data-theme',th);d.setAttribute('data-density',s.density==='compact'?'compact':'cozy');var dk=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.getElementById('theme-color-meta').setAttribute('content',dk?'#0d1113':'#f1f2ec');}catch(e){}</script>
+<script>try{var s=JSON.parse(localStorage.getItem('fihrist:v5')||localStorage.getItem('fihrist:v4')||localStorage.getItem('fihrist:v3')||localStorage.getItem('fihrist:v2')||'{}'),l=s.lang||'ar',th=s.theme||'system',d=document.documentElement;if(s.motion==='reduced')d.setAttribute('data-motion','reduced');if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add('no-glass');d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.setAttribute('data-theme',th);d.setAttribute('data-density',s.density==='compact'?'compact':'cozy');var dk=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.getElementById('theme-color-meta').setAttribute('content',dk?'#0d1113':'#f1f2ec');if(/^http/.test(location.protocol))(l==='ar'?['amiri-ar-400','readex-ar']:['fraunces-la','newsreader-la','readex-la']).forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k);});}catch(e){}</script>
 <title>فهرست — Fihrist</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-180.png">
 <link rel="mask-icon" href="favicon.svg" color="#171c1a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Readex+Pro:wght@300..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Readex+Pro:wght@300..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="is-booting">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sl-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".17"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs></svg>
 <header class="head" id="app-head">
   <div class="brand">
     <svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><path class="bg" d="M32 0C54.4 0 64 9.6 64 32S54.4 64 32 64 0 54.4 0 32 9.6 0 32 0Z"/><path class="rim" fill="none" d="M32 .5C54 .5 63.5 10 63.5 32S54 63.5 32 63.5.5 54 .5 32 10 .5 32 .5Z"/><g transform="translate(-1.4 1.6)"><path class="ln" fill-rule="evenodd" d="M42.6 22.4A7.4 7.4 0 0 1 50 29.8V35.6C50 43.6 43.8 48.4 34 48.4 21.6 48.4 13.8 42 12.6 30.6c-.1-.9 1.1-1.2 1.4-.4C16.6 38.6 23 43 32.2 43c5.2 0 8.8-1.9 11-5.8A7.4 7.4 0 0 1 42.6 22.4ZM42.7 26.5a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path class="dt" d="M42.6 8.2 47.4 13 42.6 17.8 37.8 13Z"/></g></svg>
@@ -41,10 +38,11 @@
 <div id="stick-sentinel" aria-hidden="true" style="height:1px"></div>
 <div class="seek-wrap" id="seek-wrap" role="search">
   <div class="seek">
-    <label class="seek__field" id="seek-field">
+    <label class="seek__field has-hint" id="seek-field">
       <svg class="seek__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="seek" class="seek__input" type="search" role="combobox" aria-expanded="true" aria-controls="listbox" aria-autocomplete="list" aria-activedescendant="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-      <span class="seek__hint" id="seek-hint" aria-hidden="true"></span>
+      <span class="seek__hint" id="seek-hint" aria-hidden="true">ابحث بالاسم أو الوصف أو الرابط…</span>
+      <script>if(document.documentElement.lang==='en'){document.getElementById('seek-hint').textContent='Search by name, description or link…';document.getElementById('wordmark-text').textContent='Fihrist';}</script>
       <button class="seek__scope" id="seek-scope" type="button" hidden></button>
       <span class="seek__count" id="seek-count" aria-hidden="true"></span>
       <span class="seek__tail"><kbd class="kbd" aria-hidden="true">/</kbd>
@@ -80,7 +78,7 @@
   <section class="sheet__panel" id="sheet-panel">
     <div class="sheet__grip"></div>
     <header class="sheet__head">
-      <span class="sheet__dot"></span>
+      <span class="sheet__dot" id="sheet-dot" aria-hidden="true"></span>
       <div style="min-width:0;flex:1">
         <h2 class="sheet__title" id="sheet-title"></h2>
         <div class="sheet__host" id="sheet-host"></div>
@@ -92,12 +90,13 @@
 </dialog>
 
 <div class="toast" id="toast"><div class="toast__body" id="toast-body" role="status"></div></div>
-<div class="plate" id="plate" aria-hidden="true"><div class="plate__fill" id="plate-fill"></div><span class="plate__dia"></span><span class="plate__title" id="plate-title"></span></div>
+<div class="plate" id="plate" aria-hidden="true"><div class="plate__fill" id="plate-fill"></div><span class="plate__seal" id="plate-seal"></span><span class="plate__title" id="plate-title"></span></div>
 <div class="ghint" id="ghint" aria-hidden="true" hidden></div>
 <div class="drop" id="drop" aria-hidden="true"></div>
 
 <script defer src="js/data.js"></script>
 <script defer src="js/core.js"></script>
+<script defer src="js/glyphs.js"></script>
 <script defer src="js/strings.js"></script>
 <script defer src="js/motion.js"></script>
 <script defer src="js/app.js"></script>

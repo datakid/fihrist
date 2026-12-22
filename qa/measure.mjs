@@ -50,7 +50,7 @@ function assertions(key, m) {
   }
   const r = m.row || {};
   if (r.folioBaselineDelta != null) need(Math.abs(r.folioBaselineDelta) <= 0.5, 'folio baseline ' + r.folioBaselineDelta);
-  if (r.markOpticalDelta != null) need(Math.abs(r.markOpticalDelta) <= 0.5, 'mark vs title ' + r.markOpticalDelta);
+  if (r.sealSize != null) need(r.sealSize >= 38 && Math.abs(r.sealSquareDelta) <= 0.5, 'seal size ' + r.sealSize);
   if (r.hostBaselineDelta != null) need(Math.abs(r.hostBaselineDelta) <= 0.5, 'host vs desc ' + r.hostBaselineDelta);
   need(Math.abs(m.searchEmpty.countX - m.searchTyped.countX) <= 0.5, 'search count x moves ' + m.searchEmpty.countX + ' -> ' + m.searchTyped.countX);
   if (m.contrast) {

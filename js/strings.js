@@ -24,17 +24,17 @@ window.F.STR = {
     behaviour: 'السلوك', prefs: 'التفضيلات', motion: 'الحركة', motionAuto: 'تلقائي', motionReduced: 'مخففة',
     commands: 'الأوامر', cmdHint: 'اكتب ‎>‎ للأوامر', cmdDone: 'تم',
     qr: 'رمز QR', back: 'رجوع', scopeAll: 'كل الأقسام', swNew: 'نسخة جديدة من فهرست', reload: 'إعادة التحميل',
-    whatsNewTitle: 'الجديد في الإصدار ٥٫٥', whatsNewToast: 'فهرست ٥٫٥ · بحث أذكى وروابطك معك', see: 'عرض', last14: 'آخر ١٤ يومًا',
+    whatsNewTitle: 'الجديد في الإصدار ٥٫٦', whatsNewToast: 'فهرست ٥٫٦ · ختم لكل أداة', see: 'عرض', last14: 'آخر ١٤ يومًا',
     gHint: 'g… اضغط حرف الأداة', current: 'الحالي', on: 'مفعّل', off: 'متوقف', langName: { ar: 'العربية', en: 'الإنجليزية' },
     qrScan: 'امسح الرمز لفتح الرابط على هاتفك', qrLong: 'الرابط أطول من أن يُرمَّز', guess: 'أقرب تطابق للوصف', mine: 'روابطي', mineAdd: 'إضافة رابط', mineImport: 'استيراد ملف', mineTplX: 'قالب Excel', mineTplC: 'قالب CSV', mineExX: 'تصدير Excel', mineExC: 'تصدير CSV', mineExJ: 'تصدير JSON', mineClear: 'حذف كل روابطي', mineEdit: 'تعديل', mineDel: 'حذف', openLink: 'فتح هذا الرابط', addLink: 'إضافة إلى روابطي',
-    whatsNew: ['بحث أذكى: بالاسم أو بوصف ما تريد أو بالرابط نفسه', 'مرشّحان سريعان: ‎@‎ للموقع و ‎#‎ للمجموعة', 'روابطك: أضفها أو استوردها من Excel أو CSV، مع قالب جاهز', 'تنسيق أدق: أزرار وشارات متراصّة بدقة في العربية والإنجليزية', 'أسرع مع مئات الروابط، وكل ما في ٥٫٠ باقٍ كما هو'],
+    whatsNew: ['لكل أداة ختم مرسوم خصيصًا لها من شكل ختم فهرست', 'روابطك الشخصية تأخذ ختمًا بأول حرف من اسمها', 'نقاط الفهرس تصل الوصف بالموقع في كل سطر', 'الخطوط محفوظة داخل التطبيق وتعمل دون اتصال', 'البحث والاختصارات وبياناتك كما هي'],
     cmd: {
       'theme.system': 'المظهر: تلقائي', 'theme.light': 'المظهر: فاتح', 'theme.dark': 'المظهر: داكن', 'lang.toggle': 'اللغة: تبديل',
       'density.cozy': 'الكثافة: مريح', 'density.compact': 'الكثافة: مضغوط', 'open.same': 'الفتح: نفس التبويب', 'open.new': 'الفتح: تبويب جديد',
       'shelf.toggle': 'إظهار أو إخفاء «اليوم»', 'motion.auto': 'الحركة: تلقائي', 'motion.reduced': 'الحركة: مخففة',
       'data.check': 'البيانات: البحث عن تحديث', 'data.import': 'البيانات: استيراد ملف', 'data.export': 'البيانات: تصدير', 'data.revert': 'البيانات: العودة للمدمجة',
       'mine.add': 'روابطي: إضافة رابط', 'mine.import': 'روابطي: استيراد ملف', 'mine.template': 'روابطي: تنزيل القالب', 'mine.export': 'روابطي: تصدير',
-      'prefs.export': 'التفضيلات: نسخ احتياطي', 'prefs.import': 'التفضيلات: استعادة', 'history.clear': 'السجل: مسح', 'keys.show': 'عرض الاختصارات', 'whatsnew.show': 'الجديد في الإصدار ٥٫٥'
+      'prefs.export': 'التفضيلات: نسخ احتياطي', 'prefs.import': 'التفضيلات: استعادة', 'history.clear': 'السجل: مسح', 'keys.show': 'عرض الاختصارات', 'whatsnew.show': 'الجديد في الإصدار ٥٫٦'
     }
   },
   en: {
@@ -62,17 +62,17 @@ window.F.STR = {
     behaviour: 'Behaviour', prefs: 'Preferences', motion: 'Motion', motionAuto: 'Auto', motionReduced: 'Reduced',
     commands: 'Commands', cmdHint: 'Type > for commands', cmdDone: 'Done',
     qr: 'QR code', back: 'Back', scopeAll: 'All sections', swNew: 'New version of Fihrist', reload: 'Reload',
-    whatsNewTitle: "What's new in v5.5", whatsNewToast: 'Fihrist 5.5 · smarter search, your own links', see: 'See', last14: 'Last 14 days',
+    whatsNewTitle: "What's new in v5.6", whatsNewToast: 'Fihrist 5.6 · a seal for every tool', see: 'See', last14: 'Last 14 days',
     gHint: 'g… press a tool key', current: 'Current', on: 'On', off: 'Off', langName: { ar: 'Arabic', en: 'English' },
     qrScan: 'Scan to open this link on your phone', qrLong: 'This link is too long for a QR code', guess: 'Best match for your description', mine: 'My links', mineAdd: 'Add link', mineImport: 'Import file', mineTplX: 'Excel template', mineTplC: 'CSV template', mineExX: 'Export Excel', mineExC: 'Export CSV', mineExJ: 'Export JSON', mineClear: 'Remove all my links', mineEdit: 'Edit', mineDel: 'Delete', openLink: 'Open this link', addLink: 'Add to My links',
-    whatsNew: ['Smarter search: by name, by describing what you want, or by the link itself', 'Two quick filters: @ for the host and # for a group', 'Your own links: add them, or import Excel or CSV with a ready template', 'Sharper details: pills and badges line up exactly in Arabic and English', 'Faster with hundreds of links, and everything from 5.0 is kept'],
+    whatsNew: ['Every tool has its own seal, drawn to match the Fihrist seal', 'Your personal links get a seal with their first letter', 'Index dots lead from each description to its host', 'Fonts ship with the app and work offline', 'Search, shortcuts and your data are unchanged'],
     cmd: {
       'theme.system': 'Theme: Auto', 'theme.light': 'Theme: Light', 'theme.dark': 'Theme: Dark', 'lang.toggle': 'Language: Switch',
       'density.cozy': 'Density: Cozy', 'density.compact': 'Density: Compact', 'open.same': 'Open in: Same tab', 'open.new': 'Open in: New tab',
       'shelf.toggle': 'Show or hide Today shelf', 'motion.auto': 'Motion: Auto', 'motion.reduced': 'Motion: Reduced',
       'data.check': 'Data: Check for update', 'data.import': 'Data: Import file', 'data.export': 'Data: Export', 'data.revert': 'Data: Revert to built-in',
       'mine.add': 'My links: Add a link', 'mine.import': 'My links: Import a file', 'mine.template': 'My links: Download the template', 'mine.export': 'My links: Export',
-      'prefs.export': 'Preferences: Back up', 'prefs.import': 'Preferences: Restore', 'history.clear': 'History: Clear', 'keys.show': 'Show shortcuts', 'whatsnew.show': "What's new in v5.5"
+      'prefs.export': 'Preferences: Back up', 'prefs.import': 'Preferences: Restore', 'history.clear': 'History: Clear', 'keys.show': 'Show shortcuts', 'whatsnew.show': "What's new in v5.6"
     }
   }
 };

@@ -85,7 +85,8 @@ export const MEASURE = () => {
     const de = textInfo(desc);
     out.rows.parser = {
       folioBaselineDelta: fo && ti ? r2(fo.baseline - ti.baseline) : null,
-      markOpticalDelta: ti ? r2(mk.top + mk.height / 2 - ti.mid) : null,
+      sealSize: r2(mark.offsetWidth),
+      sealSquareDelta: r2(mk.width - mk.height),
       hostBaselineDelta: hi && de ? r2(hi.baseline - de.baseline) : null,
       hostWidth: r2(host.getBoundingClientRect().width),
       rowHeight: r2(rowEl.getBoundingClientRect().height),

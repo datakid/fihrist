@@ -1,8 +1,8 @@
 (function () {
 'use strict';
 var F = window.F = {};
-F.VERSION = '5.5';
-F.NEWS_ID = '5.5';
+F.VERSION = '5.6';
+F.NEWS_ID = '5.6';
 var KEY = 'fihrist:v5', DKEY = 'fihrist:data:v5', LEGACY_KEYS = ['fihrist:v4', 'fihrist:v3', 'fihrist:v2'], LEGACY_DKEY = 'fihrist:data:v4';
 var PIGMENTS = ['indigo', 'verdigris', 'madder', 'orpiment', 'lapis', 'malachite', 'tyrian', 'bone'];
 var ICONS_OK = { layers: 1, calc: 1, flask: 1, printer: 1, star: 1, box: 1, pill: 1, chart: 1, doc: 1 };
@@ -138,6 +138,7 @@ F.validate = function (doc) {
       aliases: Array.isArray(t.aliases) ? t.aliases.filter(function (a) { return typeof a === 'string' && a.trim(); }) : [],
       tags: Array.isArray(t.tags) ? t.tags.filter(function (a) { return typeof a === 'string' && a.trim(); }) : [],
       closed: !!t.closed, since: /^\d{4}-\d{2}-\d{2}$/.test(t.since || '') ? t.since : '' };
+    if (ID_RE.test(str(t.glyph))) o.glyph = str(t.glyph);
     var kb = str(t.kbd).toLowerCase();
     if (/^[a-z0-9]$/.test(kb) && !kbds[kb]) { kbds[kb] = 1; o.kbd = kb; }
     if (Array.isArray(t.variants) && t.variants.length) {
@@ -174,7 +175,7 @@ F.serialize = function (doc) {
   function line(o) { return '{ ' + Object.keys(o).map(function (k) { return JSON.stringify(k) + ': ' + val(o[k]); }).join(', ') + ' }'; }
   var groups = doc.groups.map(function (g) { return '    ' + line(pick(g, ['id', 'ar', 'en', 'icon'])); });
   var tools = doc.tools.map(function (t) {
-    var o = pick(t, ['id', 'group', 'pigment', 'closed', 'url', 'since', 'kbd', 'ar', 'en', 'dar', 'den', 'aliases', 'tags']);
+    var o = pick(t, ['id', 'group', 'pigment', 'glyph', 'closed', 'url', 'since', 'kbd', 'ar', 'en', 'dar', 'den', 'aliases', 'tags']);
     if (!t.variants) return '    ' + line(o);
     o.def = t.def || 0;
     var vs = t.variants.map(function (v) { return '        ' + line(pick(v, ['id', 'ar', 'en', 'dar', 'den', 'aliases', 'closed', 'url'])); });

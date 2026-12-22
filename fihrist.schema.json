@@ -306,6 +306,11 @@
           "markdownDescription": "### Tool id\n\nUnique key. Used for pins, history and the deep link `index.html#tool-id`.",
           "examples": ["drug-list", "paid-calculator"]
         },
+        "glyph": {
+          "$ref": "#/$defs/slug",
+          "markdownDescription": "### Seal glyph · رسم الختم\n\nOptional. Borrows a drawing from `js/glyphs.js` by name. Left out, the tool uses the drawing that matches its `id`, or its first letter.",
+          "examples": ["drug-list", "letters", "platen"]
+        },
         "group": {
           "$ref": "#/$defs/slug",
           "markdownDescription": "### Group · التصنيف\n\nThe `id` of one of the entries in `groups`.",

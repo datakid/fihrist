@@ -1,4 +1,4 @@
-# فهرست — Fihrist v5
+# فهرست — Fihrist v5.6
 
 A bilingual (Arabic / English) keyboard-first index of pharmacy and insurance tools. Opens from `file://` with no server; when it is served over http(s) it installs as an app, works offline and updates itself from `fihrist.json`.
 
@@ -22,8 +22,10 @@ A bilingual (Arabic / English) keyboard-first index of pharmacy and insurance to
 | `tools/loader.js` | Node `vm` harness shared by the tools above |
 | `templates/` | `fihrist-links-template.xlsx` and `.csv`: the import template for My links |
 | `qa/` | Playwright harness: screenshots, pixel measurements, behaviour, performance. See `qa/README.md` |
-| `sw.js` | Service worker (http/https only). Precaches the app shell and caches Google Fonts after their first load. A new version waits until you press **Reload** in the toast. `VERSION` is stamped by `tools/build.js`, do not edit it by hand |
+| `sw.js` | Service worker (http/https only). Precaches the app shell and the fonts. A new version waits until you press **Reload** in the toast. `VERSION` is stamped by `tools/build.js`, do not edit it by hand |
 | `js/core.js` | Store, schema validator, data loading, Arabic/Franco normalisation, search index and ranking, icons |
+| `js/glyphs.js` | The seals: one drawing per tool on the Fihrist squircle, a first-letter seal for everything else |
+| `fonts/` | Self-hosted Amiri, Readex Pro, Fraunces, Newsreader and IBM Plex Mono (all SIL Open Font License) |
 | `js/strings.js` | AR / EN UI strings |
 | `js/motion.js` | Frame scheduler (reads then writes), FLIP, sliding indicators, springs |
 | `js/app.js` | Keyed rendering, rows, tabs, caret, Today shelf, open/pin/copy, toasts |
@@ -84,7 +86,9 @@ Rule for aliases: a word that points at ONE version goes in that variant's `alia
 - Preferences sync live across open tabs (`storage` event). Old v2, v3 and v4 preferences migrate automatically and the old keys are left in place.
 - Installable app with offline support. Offline/online toasts. Print styles. Reduced-motion (system setting or in-app) and forced-colors support.
 
-## Design system (Ink & Pigment v5.5)
+## Design system (Ink & Pigment v5.6)
+- **Seals:** every tool is struck on the same squircle as the app seal, in its own pigment, with a tonal wash, a 1.6 line and one gold diamond. To add a drawing, add a line to `G` in `js/glyphs.js` keyed by the tool `id`: `[line path, wash path, diamond x, diamond y, diamond size]` on a 24 grid. With no drawing the tool gets a first-letter seal, so new tools and personal links never look unfinished. A tool can borrow a drawing with `"glyph": "letters"` in `fihrist.json`. Seals are mounted only near the viewport.
+- **Leaders:** index dots run from the description to the host, and take the pigment on hover and selection.
 - **Pills:** four heights (18, 22, 30, 36 px) with matching horizontal padding and label sizes, all in `--f-ui` (Readex Pro). Text is centred by size-specific nudge tokens (`--n-xs … --n-lg`), measured at 1x, 2x and 3x. Indicators sit in the padding as diamonds.
 - **Ruled margin, rubric bands, diamond rule:** a hairline on the inline-start edge of the list that the caret rides on; group bands in the seal colour that end in a diamond.
 - **Tokens** live in `css/tokens.css`: ink and canvas colours (light and dark), the eight pigments, a 4-based spacing scale, radii, durations, an ease-out curve and a spring curve.
@@ -93,7 +97,7 @@ Rule for aliases: a word that points at ONE version goes in that variant's `alia
 - **Rows:** keyed and reused between keystrokes, with `content-visibility: auto`. Hover no longer moves the selection; a mouse move after a key press only dims the caret.
 - **Surfaces:** the Today shelf, tiles in the tool sheet, cards in settings and a progress hairline on toasts. The sheet scrim is a plain layer inside the dialog, not `::backdrop`, so a drag can fade it in every browser.
 - **Closed tools:** a small "Closed" pill next to the title and a dimmed title.
-- **Speed:** fonts load without blocking first paint, the update check runs when idle, preferences are written when the browser is idle and always before a tool opens, and Latin fonts load only in English.
+- **Speed:** fonts are served from the app and only the current language is preloaded, the update check runs when idle, and preferences are written when the browser is idle and always before a tool opens.
 
 ## URIs
 - `index.html?q=<query>`: start with a search. The `@` and `#` prefixes work here too, for example `?q=%23print%20font`

@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.6 — 2026-12-22
+
+### Added
+- **Seals.** All 40 tools have their own drawing on the Fihrist squircle, in their pigment. They replace the coloured dots in rows and the shared group icon on Today cards, and appear in the tool sheet and the opening transition. Tools without a drawing, and personal links, get a first-letter seal.
+- Optional `glyph` field on a tool, to borrow a drawing by name.
+- Index dots between the description and the host.
+
+### Changed
+- Larger header seal and wordmark with a ruled divider, double-ruled group bands, and taller Today cards.
+- Fonts are served from `fonts/` and precached. No request goes to Google Fonts.
+- The search hint is in the page markup, so it paints with the first frame.
+
+### Kept
+- Search code, shortcuts, storage keys and `fihrist.json` are unchanged.
+
 ## Unreleased — 2026-11-14
 
 ### Fixed

@@ -1,8 +1,6 @@
 'use strict';
-var VERSION = 'fihrist-shell-eaf43c4ba7';
-var FONTS = 'fihrist-fonts';
-var SHELL = ['index.html', 'manifest.webmanifest', 'css/tokens.css', 'css/app.css', 'js/data.js', 'js/core.js', 'js/strings.js', 'js/motion.js', 'js/app.js', 'js/palette.js', 'js/ui.js', 'js/qr.js', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-180.png', 'js/xlsx.js', 'js/mine-core.js', 'js/mine-ui.js', 'templates/fihrist-links-template.xlsx', 'templates/fihrist-links-template.csv'];
-var FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+var VERSION = 'fihrist-shell-5600000001';
+var SHELL = ['index.html', 'manifest.webmanifest', 'css/tokens.css', 'css/app.css', 'js/data.js', 'js/core.js', 'js/glyphs.js', 'js/strings.js', 'js/motion.js', 'js/app.js', 'js/palette.js', 'js/ui.js', 'js/qr.js', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-180.png', 'js/xlsx.js', 'js/mine-core.js', 'js/mine-ui.js', 'templates/fihrist-links-template.xlsx', 'templates/fihrist-links-template.csv', 'fonts/amiri-ar-400.woff2', 'fonts/amiri-la-400.woff2', 'fonts/readex-ar.woff2', 'fonts/readex-la.woff2', 'fonts/plex-mono-400.woff2', 'fonts/fraunces-la.woff2', 'fonts/newsreader-la.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (cache) {
@@ -16,22 +14,9 @@ self.addEventListener('message', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k.indexOf('fihrist-shell-') === 0 && k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k === 'fihrist-fonts' || (k.indexOf('fihrist-shell-') === 0 && k !== VERSION); }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
-
-function fonts(req) {
-  return caches.open(FONTS).then(function (cache) {
-    return cache.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) {
-        if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
-        return res;
-      });
-      if (hit) { net.catch(function () {}); return hit; }
-      return net.catch(function () { return Response.error(); });
-    });
-  });
-}
 
 function shell(req) {
   var key = req.mode === 'navigate' ? new URL('index.html', self.registration.scope).href : req;
@@ -44,7 +29,6 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (FONT_HOSTS.indexOf(url.hostname) !== -1) { e.respondWith(fonts(req)); return; }
   if (url.origin !== self.location.origin) return;
   if (/\.json$/.test(url.pathname)) return;
   e.respondWith(shell(req));

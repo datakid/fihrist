@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-var F = window.F, store = F.store, el = F.el, svg = F.svg;
+var F = window.F, store = F.store, el = F.el;
 var P = F.palette = {};
 var seekEl = F.$('seek'), ghintEl = F.$('ghint');
 
@@ -49,8 +49,8 @@ function rowFor(c) {
   if (r) return r;
   var li = el('li', 'row row--cmd'); li.setAttribute('role', 'presentation'); li.dataset.id = c.id; li.style.setProperty('--pigment', 'var(--seal)');
   var a = el('a', 'row-link', li); a.id = 'opt-' + c.id.replace(/\./g, '-'); a.tabIndex = -1; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', 'false'); a.draggable = false;
-  var ic = el('span', 'folio folio--icon', a, svg(c.icon)); ic.setAttribute('aria-hidden', 'true');
-  el('span', 'mark', a).setAttribute('aria-hidden', 'true');
+  el('span', 'folio', a).setAttribute('aria-hidden', 'true');
+  el('span', 'mark', a, F.sealIcon(c.icon)).setAttribute('aria-hidden', 'true');
   var body = el('span', 'body', a), tl = el('span', 'title-line', body);
   var title = el('span', 'title', tl), kbd = c.kbd ? el('span', 'kbd cmd__kbd', tl) : null;
   if (kbd) kbd.textContent = c.kbd;
