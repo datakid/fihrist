@@ -1,6 +1,9 @@
-# فهرست — Fihrist v5.6
+# فهرست — Fihrist v6.0
 
 A bilingual (Arabic / English) keyboard-first index of pharmacy and insurance tools. Opens from `file://` with no server; when it is served over http(s) it installs as an app, works offline and updates itself from `fihrist.json`.
+
+## Status of this copy
+Imported from github.com/datakid/fihrist with a new visual layer. The entry page is `index.html`. Not deployed yet. The developer-only `tools/` and `qa/` folders described below stay in the original repository; after merging, run `node tools/build.js` there to restamp `sw.js`. The `qa/` pixel measurements describe the old list layout and need new baselines.
 
 ## Files
 | Path | Role |
@@ -25,7 +28,7 @@ A bilingual (Arabic / English) keyboard-first index of pharmacy and insurance to
 | `sw.js` | Service worker (http/https only). Precaches the app shell and the fonts. A new version waits until you press **Reload** in the toast. `VERSION` is stamped by `tools/build.js`, do not edit it by hand |
 | `js/core.js` | Store, schema validator, data loading, Arabic/Franco normalisation, search index and ranking, icons |
 | `js/glyphs.js` | The seals: one drawing per tool on the Fihrist squircle, a first-letter seal for everything else |
-| `fonts/` | Self-hosted Amiri, Readex Pro, Fraunces, Newsreader and IBM Plex Mono (all SIL Open Font License) |
+| `fonts/` | Self-hosted Amiri, Readex Pro and IBM Plex Mono (all SIL Open Font License) |
 | `js/strings.js` | AR / EN UI strings |
 | `js/motion.js` | Frame scheduler (reads then writes), FLIP, sliding indicators, springs |
 | `js/app.js` | Keyed rendering, rows, tabs, caret, Today shelf, open/pin/copy, toasts |
@@ -36,7 +39,9 @@ A bilingual (Arabic / English) keyboard-first index of pharmacy and insurance to
 | `js/mine-ui.js` | My links: add and edit sheet, import preview. Loaded on demand |
 | `js/qr.js` | A small QR encoder (byte mode, error correction M, versions 1–6) used by the tool sheet |
 | `css/tokens.css` | Colour, spacing, radius, motion and type tokens |
-| `css/app.css` | All component styles |
+| `css/app.css` | Base component styles |
+| `css/stage.css` | The v6 layout and look, loaded after `app.css`: header, spine, sidebar, card grid |
+| `js/spine.js` | The spine: a canvas with one bar per link, redrawn only while something moves |
 | `fihrist.schema.json` | JSON Schema for `fihrist.json`: completion, bilingual hovers (with colour tables), snippets and plain-language errors in VS Code and any editor that supports JSON Schema |
 
 ## Editing in VS Code
@@ -86,7 +91,10 @@ Rule for aliases: a word that points at ONE version goes in that variant's `alia
 - Preferences sync live across open tabs (`storage` event). Old v2, v3 and v4 preferences migrate automatically and the old keys are left in place.
 - Installable app with offline support. Offline/online toasts. Print styles. Reduced-motion (system setting or in-app) and forced-colors support.
 
-## Design system (Ink & Pigment v5.6)
+## Design system (v6)
+- **Layout:** the spine, a sticky search bar, a section sidebar from 1000 px, and a card grid that adds columns with width. Off-screen cards skip layout and paint through `content-visibility`.
+- **Selection:** `.caret` is one outline that slides between cards.
+- The notes below come from v5.6. Where they mention leaders, a ruled margin, rubric bands or glass blur, `css/stage.css` replaces them.
 - **Seals:** every tool is struck on the same squircle as the app seal, in its own pigment, with a tonal wash, a 1.6 line and one gold diamond. To add a drawing, add a line to `G` in `js/glyphs.js` keyed by the tool `id`: `[line path, wash path, diamond x, diamond y, diamond size]` on a 24 grid. With no drawing the tool gets a first-letter seal, so new tools and personal links never look unfinished. A tool can borrow a drawing with `"glyph": "letters"` in `fihrist.json`. Seals are mounted only near the viewport.
 - **Leaders:** index dots run from the description to the host, and take the pigment on hover and selection.
 - **Pills:** four heights (18, 22, 30, 36 px) with matching horizontal padding and label sizes, all in `--f-ui` (Readex Pro). Text is centred by size-specific nudge tokens (`--n-xs … --n-lg`), measured at 1x, 2x and 3x. Indicators sit in the padding as diamonds.

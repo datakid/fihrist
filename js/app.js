@@ -195,7 +195,7 @@ function buildAll() {
     b._r = bd;
   });
   DATA.forEach(function (d) { rows[d.id] = buildRow(d); if (viewIO) { rows[d.id].li._row = rows[d.id]; viewIO.observe(rows[d.id].li); } });
-  active = null; lastKey = null; geoDirty = true; shelfSig = '';
+  active = null; lastKey = null; shelfSig = '';
 }
 function descOf(d, tg) {
   var own = tg.v && (store.lang === 'ar' ? tg.v.dar : tg.v.den);
@@ -271,6 +271,8 @@ F.slideTabs = slideTabs;
 F.setTab = function (id) {
   if (!TAB_LIST.some(function (x) { return x.id === id; })) return;
   store.tab = id; F.persist();
+  var edge = $('stick-sentinel').offsetTop;
+  if (window.scrollY > edge) window.scrollTo({ top: edge, behavior: 'instant' });
   tabsEl.querySelectorAll('.tab').forEach(function (t) { var on = t.dataset.tab === id; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on) t.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: M.ok() ? 'smooth' : 'auto' }); });
   slideTabs();
   F.render({ animate: true, resetActive: true });
@@ -345,7 +347,7 @@ F.render = function (opts) {
   if (M.ok() && !opts.noFlip && !burst) {
     var cur = [], cn = listEl.firstElementChild;
     while (cn) { if (cn !== caretEl && (!viewIO || inView.has(cn) || !ioReady)) cur.push(cn); cn = cn.nextElementSibling; }
-    if (cur.length <= 40) snap = { nodes: cur, map: cur.length ? M.snap(listEl, cur) : new Map() };
+    if (cur.length <= 90) snap = { nodes: cur, map: cur.length ? M.snap(listEl, cur) : new Map() };
   }
   if (HL) HL.clear();
   var s = T(), raw = seekEl.value, q = raw.trim(), hasQ = q.length > 0, tab = store.tab, cmd = !F.eng && !!(F.palette && F.palette.test(raw));
@@ -385,7 +387,7 @@ F.render = function (opts) {
     var mutate = function () { reconcile(nodes); };
     if (snap) M.flip(snap.nodes, mutate, { holder: holder, list: listEl, next: nodes, snap: snap.map, stagger: opts.animate ? 12 : 0, cap: 10 });
     else mutate();
-    lastKey = key; geoDirty = true;
+    lastKey = key;
   }
   order = seq.filter(function (y) { return y.row; }).map(function (y) { return y.row; });
   var n = order.length;
@@ -404,6 +406,7 @@ F.render = function (opts) {
   var keep = !opts.resetActive && active && shown[idOf(active)] ? active : null;
   setActive(keep || (hasQ ? order[0] : null), { noScroll: true, instant: !!opts.instant });
   renderShelf();
+  if (F.spine) F.spine.sync(cmd ? null : order);
   syncURL();
   if (F.perf) { var dt = performance.now() - t0; performance.measure('render', { start: t0, end: t0 + dt }); console.log('render ' + dt.toFixed(2) + 'ms rows=' + n); }
 };
@@ -463,53 +466,18 @@ function searchCtx() {
 }
 F.searchCtx = searchCtx;
 
-var geo = new Map(), geoDirty = true, caretWant = null, caretInstant = false, caretShown = false, caretAnim = null;
-function measureGeo() {
-  geo.clear();
-  geoDirty = false;
-  if (caretWant) geoOf(caretWant);
-}
-function geoOf(r) {
-  var g = geo.get(r);
-  if (!g) { g = { y: r.li.offsetTop + r.link.offsetTop, h: r.link.offsetHeight }; geo.set(r, g); }
-  return g;
-}
-var caretAt = null;
-function placeCaret() {
-  var r = caretWant;
-  if (!r) { caretEl.classList.remove('is-visible'); caretShown = false; return; }
-  var g = geo.get(r);
-  if (!g) return;
-  var to = { y: g.y, s: g.h / 100 }, jump = caretInstant || !caretShown || !M.ok(), from = caretAt;
-  caretEl.style.setProperty('--caret', r.li.style.getPropertyValue('--pigment'));
-  if (caretAnim) {
-    if (from && caretAnim.playState === 'running') {
-      var pr = caretAnim.effect.getComputedTiming().progress;
-      if (typeof pr === 'number') from = { y: from.y0 + (from.y - from.y0) * pr, s: from.s0 + (from.s - from.s0) * pr, y0: 0, s0: 0 };
-    }
-    caretAnim.cancel(); caretAnim = null;
-  }
-  var next = 'translate3d(0,' + to.y + 'px,0) scaleY(' + to.s + ')';
-  caretEl.style.transform = next;
-  if (!jump && from) {
-    caretAnim = caretEl.animate([{ transform: 'translate3d(0,' + from.y + 'px,0) scaleY(' + from.s + ')' }, { transform: next }], { duration: 380, easing: M.SPRING });
-    caretAt = { y0: from.y, s0: from.s, y: to.y, s: to.s };
-  } else caretAt = { y0: to.y, s0: to.s, y: to.y, s: to.s };
-  caretEl.classList.add('is-visible'); caretShown = true;
-}
 function caretTo(r, instant) {
-  caretWant = r; caretInstant = !!instant;
-  if (!r) { placeCaret(); return; }
-  if (geoDirty || !geo.has(r)) M.frame(function () { if (geoDirty) measureGeo(); else if (caretWant) geoOf(caretWant); }, placeCaret);
-  else placeCaret();
+  if (r) caretEl.style.setProperty('--caret', r.li.style.getPropertyValue('--pigment'));
+  M.slide(caretEl, r ? r.li : null, 'xy', !!instant);
 }
-F.recaret = function () { geoDirty = true; if (active) caretTo(active, true); };
+F.recaret = function () { if (active) caretTo(active, true); };
 if ('ResizeObserver' in window) new ResizeObserver(function () { F.recaret(); }).observe(listEl);
 
 function setActive(r, opts) {
   opts = opts || {};
   if (active && active !== r) { active.li.classList.remove('is-active'); active.link.setAttribute('aria-selected', 'false'); }
   active = r || null;
+  if (F.spine) F.spine.mark(active);
   if (!active) { seekEl.setAttribute('aria-activedescendant', ''); caretTo(null); return; }
   active.li.classList.add('is-active'); active.link.setAttribute('aria-selected', 'true');
   seekEl.setAttribute('aria-activedescendant', active.link.id);

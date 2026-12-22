@@ -2,16 +2,14 @@
 @font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url('../fonts/amiri-ar-400.woff2') format('woff2');unicode-range:U+0020,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'Readex Pro';font-weight:160 700;font-display:swap;src:url('../fonts/readex-la.woff2') format('woff2');unicode-range:U+0021-00FF,U+0131,U+0152-0153,U+2012-203A,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Readex Pro';font-weight:160 700;font-display:swap;src:url('../fonts/readex-ar.woff2') format('woff2');unicode-range:U+0020,U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:'Fraunces';font-weight:100 900;font-display:swap;src:url('../fonts/fraunces-la.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:'Newsreader';font-weight:200 800;font-display:swap;src:url('../fonts/newsreader-la.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'IBM Plex Mono';font-weight:400 500;font-display:swap;src:url('../fonts/plex-mono-400.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
 
 :root{
   color-scheme:light dark;
   --gold:#b8862f;--leaf:#f3cf8e;--leaf-on:#f3cf8e;--sl:46px;--sl-mix:100%;--sl-pig:0%;
-  --canvas:#f1f2ec;--surface:#fafbf7;--surface-2:#ffffff;--well:#eceee7;
-  --ink:#171c1a;--ink-2:#3a423e;--muted:#646c68;--faint:#8b928e;
-  --rule:#dfe2da;--rule-soft:#e9ebe4;--shade:rgba(23,28,26,.045);--press:rgba(23,28,26,.08);
+  --canvas:#eff1f4;--surface:#fafbfc;--surface-2:#ffffff;--well:#e9ecf0;
+  --ink:#10141b;--ink-2:#343b47;--muted:#59616e;--faint:#737b88;
+  --rule:#d9dde4;--rule-soft:#e3e6eb;--shade:rgba(16,20,27,.045);--press:rgba(16,20,27,.085);
   --scrim:rgba(14,17,16,.42);--seal:#c0402f;--seal-ink:#ffffff;
   --ring:color-mix(in srgb,var(--seal) 62%,transparent);--halo:color-mix(in srgb,var(--seal) 12%,transparent);
   --e1:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(23,28,26,.05),0 4px 14px -8px rgba(23,28,26,.14);
@@ -23,10 +21,10 @@
   --ease-out:cubic-bezier(.16,1,.3,1);--ease-in-out:cubic-bezier(.65,0,.35,1);
   --spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.067,1.099 24.3%,1.106 26.5%,1.097,1.07 32%,1.024 37.4%,1.003 41.4%,.99 45.4%,.991 52.5%,1.001 67.2%,1);
   --d-1:120ms;--d-2:180ms;--d-3:280ms;--d-4:420ms;
-  --measure:min(860px,100%);--pad:clamp(1.1rem,3vw,2rem);--hpad:.9rem;
+  --measure:min(1360px,100%);--pad:clamp(1rem,3.4vw,3rem);--hpad:.9rem;
   --col-folio:1.8rem;--col-mark:var(--sl);--col-gap:1rem;--touch:44px;
   --f-ar-d:'Amiri','Amiri Fallback',serif;--f-ar-t:'Readex Pro','Readex Fallback',system-ui,sans-serif;
-  --f-la-d:'Fraunces','Fraunces Fallback',ui-serif,Georgia,serif;--f-la-t:'Newsreader',ui-serif,Georgia,serif;
+  --f-la-d:'Readex Pro','Readex Fallback',system-ui,sans-serif;--f-la-t:'Readex Pro','Readex Fallback',system-ui,sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   --t-ar:clamp(1.35rem,1.2rem + .7vw,1.75rem);--t-la:clamp(1.2rem,1.08rem + .6vw,1.55rem);
   --f-ui:'Readex Pro','Readex Fallback',system-ui,sans-serif;
@@ -45,9 +43,9 @@
 :root[dir="ltr"]{--n-xs:.25px;--n-sm:-.5px;--n-md:.25px;--n-lg:0px;--n-scope:-.5px}
 :root[data-theme="dark"]{
   --gold:#d9ae62;--leaf:#ffe0a3;--leaf-on:#14100e;--sl-mix:30%;--sl-pig:72%;
-  --canvas:#0d1113;--surface:#141a1d;--surface-2:#1a2125;--well:#11161a;
-  --ink:#ecebe6;--ink-2:#c9c7c0;--muted:#a3a097;--faint:#7a786f;
-  --rule:#242c31;--rule-soft:#1c2327;--shade:rgba(236,235,230,.05);--press:rgba(236,235,230,.09);
+  --canvas:#0a0d12;--surface:#12161d;--surface-2:#161b23;--well:#0e1218;
+  --ink:#eef1f6;--ink-2:#c5cad4;--muted:#99a1af;--faint:#7d8593;
+  --rule:#262d38;--rule-soft:#1c222b;--shade:rgba(236,235,230,.05);--press:rgba(236,235,230,.09);
   --scrim:rgba(0,0,0,.62);--seal:#e8664d;--seal-ink:#14100e;
   --e1:0 1px 0 rgba(255,255,255,.035) inset,0 8px 24px -14px rgba(0,0,0,.7);
   --e2:0 1px 0 rgba(255,255,255,.05) inset,0 40px 90px -24px rgba(0,0,0,.8);
@@ -57,9 +55,9 @@
 @media (prefers-color-scheme:dark){
   :root[data-theme="system"]{
     --gold:#d9ae62;--leaf:#ffe0a3;--leaf-on:#14100e;--sl-mix:30%;--sl-pig:72%;
-    --canvas:#0d1113;--surface:#141a1d;--surface-2:#1a2125;--well:#11161a;
-    --ink:#ecebe6;--ink-2:#c9c7c0;--muted:#a3a097;--faint:#7a786f;
-    --rule:#242c31;--rule-soft:#1c2327;--shade:rgba(236,235,230,.05);--press:rgba(236,235,230,.09);
+    --canvas:#0a0d12;--surface:#12161d;--surface-2:#161b23;--well:#0e1218;
+    --ink:#eef1f6;--ink-2:#c5cad4;--muted:#99a1af;--faint:#7d8593;
+    --rule:#262d38;--rule-soft:#1c222b;--shade:rgba(236,235,230,.05);--press:rgba(236,235,230,.09);
     --scrim:rgba(0,0,0,.62);--seal:#e8664d;--seal-ink:#14100e;
     --e1:0 1px 0 rgba(255,255,255,.035) inset,0 8px 24px -14px rgba(0,0,0,.7);
     --e2:0 1px 0 rgba(255,255,255,.05) inset,0 40px 90px -24px rgba(0,0,0,.8);

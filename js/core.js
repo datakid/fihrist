@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 var F = window.F = {};
-F.VERSION = '5.6';
+F.VERSION = '6.0';
 F.NEWS_ID = '5.6';
 var KEY = 'fihrist:v5', DKEY = 'fihrist:data:v5', LEGACY_KEYS = ['fihrist:v4', 'fihrist:v3', 'fihrist:v2'], LEGACY_DKEY = 'fihrist:data:v4';
 var PIGMENTS = ['indigo', 'verdigris', 'madder', 'orpiment', 'lapis', 'malachite', 'tyrian', 'bone'];

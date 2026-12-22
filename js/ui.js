@@ -516,6 +516,24 @@ function step(dir) {
   i = i === -1 ? (dir > 0 ? 0 : order.length - 1) : (Math.abs(dir) === 1 ? (i + dir + order.length) % order.length : Math.min(order.length - 1, Math.max(0, i + dir)));
   F.setActive(order[i], {});
 }
+function columns() {
+  var o = F.order();
+  return o.length > 1 && getComputedStyle(listEl).gridTemplateColumns.split(' ').length > 1;
+}
+function climb(dir) {
+  var o = F.order(), a = F.getActive(), i = a ? o.indexOf(a) : -1;
+  if (i === -1 || !columns()) { step(dir); return; }
+  var x = a.li.offsetLeft, y = a.li.offsetTop, line = null, best = null, gap = Infinity, j, li, d;
+  for (j = i + dir; j >= 0 && j < o.length; j += dir) {
+    li = o[j].li;
+    if (li.offsetTop === y) continue;
+    if (line === null) line = li.offsetTop;
+    if (li.offsetTop !== line) break;
+    d = Math.abs(li.offsetLeft - x);
+    if (d < gap) { gap = d; best = o[j]; }
+  }
+  F.setActive(best || o[dir > 0 ? 0 : o.length - 1], {});
+}
 var folioBuf = '', folioT = null;
 function folioKey(k) {
   folioBuf += k; clearTimeout(folioT); folioT = setTimeout(function () { folioBuf = ''; }, 700);
@@ -563,13 +581,14 @@ addEventListener('keydown', function (e) {
     if ((k === 'ArrowUp' || k === 'ArrowDown') && a && a.d && F.isPinned(a.d.id) && store.tab === 'pinned') { e.preventDefault(); F.movePin(a, k === 'ArrowUp' ? -1 : 1); return; }
   }
   switch (k) {
-    case 'ArrowDown': e.preventDefault(); step(1); return;
-    case 'ArrowUp': e.preventDefault(); step(-1); return;
+    case 'ArrowDown': e.preventDefault(); climb(1); return;
+    case 'ArrowUp': e.preventDefault(); climb(-1); return;
     case 'PageDown': e.preventDefault(); step(5); return;
     case 'PageUp': e.preventDefault(); step(-5); return;
     case 'Home': if (inSeek && seekEl.value) break; e.preventDefault(); if (F.order()[0]) F.setActive(F.order()[0], {}); return;
     case 'End': if (inSeek && seekEl.value) break; e.preventDefault(); if (F.order().length) F.setActive(F.order()[F.order().length - 1], {}); return;
     case 'ArrowLeft': case 'ArrowRight':
+      if (a && !e.altKey && !mod && (!inSeek || !seekEl.value) && columns()) { e.preventDefault(); step(((k === 'ArrowLeft') === (root.dir === 'rtl')) ? 1 : -1); return; }
       if (a && a.d && a.d.variants && (!inSeek || !seekEl.value || e.altKey)) { e.preventDefault(); F.cycleVariant(a, ((k === 'ArrowLeft') === (root.dir === 'rtl')) ? 1 : -1); }
       return;
     case 'Enter':
@@ -606,7 +625,7 @@ var themeBtn = $('theme-btn'), langBtn = $('lang-btn'), themeMeta = $('theme-col
 F.paintTheme = function () {
   root.setAttribute('data-theme', store.theme);
   var dark = store.theme === 'dark' || (store.theme === 'system' && mq.matches);
-  themeMeta.setAttribute('content', dark ? '#0d1113' : '#f1f2ec');
+  themeMeta.setAttribute('content', dark ? '#0a0d12' : '#eff1f4');
   themeBtn.innerHTML = svg(store.theme === 'system' ? 'system' : store.theme === 'dark' ? 'moon' : 'sun');
   el('span', '', themeBtn).textContent = T().theme[store.theme];
   themeBtn.setAttribute('aria-label', T().appearance + ': ' + T().theme[store.theme]);

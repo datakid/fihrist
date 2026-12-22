@@ -44,11 +44,12 @@ M.cancel = function (el) {
   if (el._slide) { try { el._slide.cancel(); } catch (e) {} el._slide = null; }
 };
 
-function listTop(list) { return list ? list.getBoundingClientRect().top : 0; }
+function listBase(list) { var r = list ? list.getBoundingClientRect() : { left: 0, top: 0 }; return { x: r.left, y: r.top }; }
+function spot(node, base) { var r = node.getBoundingClientRect(); return { x: r.left - base.x, y: r.top - base.y }; }
 
 M.snap = function (list, nodes) {
-  var m = new Map(), base = listTop(list), i;
-  for (i = 0; i < nodes.length; i++) if (nodes[i].isConnected) m.set(nodes[i], nodes[i].getBoundingClientRect().top - base);
+  var m = new Map(), base = listBase(list), i;
+  for (i = 0; i < nodes.length; i++) if (nodes[i].isConnected) m.set(nodes[i], spot(nodes[i], base));
   return m;
 };
 M.flip = function (nodes, mutateFn, opts) {
@@ -68,28 +69,28 @@ M.flip = function (nodes, mutateFn, opts) {
     return Promise.all(run);
   }
   return new Promise(function (resolve) {
-    var last = new Map(), lbase = 0;
+    var last = new Map(), lbase = { x: 0, y: 0 };
     M.frame(function () {
       var j, m;
-      lbase = listTop(list);
-      for (j = 0; j < next.length; j++) { m = next[j]; if (m.isConnected) last.set(m, m.getBoundingClientRect().top - lbase); }
+      lbase = listBase(list);
+      for (j = 0; j < next.length; j++) { m = next[j]; if (m.isConnected) last.set(m, spot(m, lbase)); }
     }, function () {
-      var plays = [], k = 0, fresh = 0, node, dy, h, anim, del, vh = window.innerHeight, lo = -120 - lbase, hi = vh + 120 - lbase, ft, lt;
+      var plays = [], k = 0, fresh = 0, node, dx, dy, h, anim, del, vh = window.innerHeight, lo = -240 - lbase.y, hi = vh + 120 - lbase.y, ft, lt;
       for (var p = 0; p < next.length; p++) {
         node = next[p];
         if (!last.has(node)) continue;
         lt = last.get(node); ft = first.has(node) ? first.get(node) : lt;
-        if ((lt < lo || lt > hi) && (ft < lo || ft > hi)) continue;
-        if (k >= (opts.max || 24)) break;
+        if ((lt.y < lo || lt.y > hi) && (ft.y < lo || ft.y > hi)) continue;
+        if (k >= (opts.max || 60)) break;
         h = holder(node);
         if (first.has(node)) {
-          dy = ft - lt;
-          if (Math.abs(dy) < 1) continue;
-          anim = node.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: opts.duration || 280, easing: EASE_OUT });
+          dx = ft.x - lt.x; dy = ft.y - lt.y;
+          if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+          anim = node.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: opts.duration || 460, easing: EASE_OUT });
         } else {
           del = opts.stagger ? Math.min(fresh, opts.cap || 10) * opts.stagger : 0;
           fresh++;
-          anim = node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: del, easing: 'ease-out', fill: 'backwards' });
+          anim = node.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: del, easing: EASE_OUT, fill: 'backwards' });
         }
         h.anim = anim; plays.push(anim.finished.catch(function () {})); k++;
         (function (a, hh) { a.onfinish = function () { if (hh.anim === a) hh.anim = null; }; })(anim, h);

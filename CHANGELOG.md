@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.0 — 2026-12-22
+
+### Added
+- **Spine.** A canvas strip under the header with one bar per link, coloured by pigment and grouped by section. Bars rise under the pointer, dim when a search or tab excludes them, and jump to the card on click.
+- Sticky section sidebar from 1000 px; a scrolling tab strip below that.
+
+### Changed
+- The list is now a responsive card grid. Selection is one outline that glides between cards, and cards slide in both directions when the list changes.
+- Arrow keys follow the grid. Left and right move across cards; `⌥←/→` switches version. In a single column, left and right still switch version.
+- Compact density hides descriptions for long collections.
+- Cooler neutral palette, Readex Pro for all interface text and Amiri for Arabic display. Fraunces and Newsreader are gone, and blur is no longer used on the search bar.
+
 ## 5.6 — 2026-12-22
 
 ### Added

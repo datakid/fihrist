@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="theme-color-meta" content="#f1f2ec">
+<meta name="theme-color" id="theme-color-meta" content="#eff1f4">
 <meta name="description" content="فهرست — فهرس أدوات الصيدلية والتأمين. Fihrist — an index of pharmacy and insurance tools.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="فهرست">
-<script>try{var s=JSON.parse(localStorage.getItem('fihrist:v5')||localStorage.getItem('fihrist:v4')||localStorage.getItem('fihrist:v3')||localStorage.getItem('fihrist:v2')||'{}'),l=s.lang||'ar',th=s.theme||'system',d=document.documentElement;if(s.motion==='reduced')d.setAttribute('data-motion','reduced');if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add('no-glass');d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.setAttribute('data-theme',th);d.setAttribute('data-density',s.density==='compact'?'compact':'cozy');var dk=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.getElementById('theme-color-meta').setAttribute('content',dk?'#0d1113':'#f1f2ec');if(/^http/.test(location.protocol))(l==='ar'?['amiri-ar-400','readex-ar']:['fraunces-la','newsreader-la','readex-la']).forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k);});}catch(e){}</script>
+<script>try{var s=JSON.parse(localStorage.getItem('fihrist:v5')||localStorage.getItem('fihrist:v4')||localStorage.getItem('fihrist:v3')||localStorage.getItem('fihrist:v2')||'{}'),l=s.lang||'ar',th=s.theme||'system',d=document.documentElement;if(s.motion==='reduced')d.setAttribute('data-motion','reduced');if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add('no-glass');d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.setAttribute('data-theme',th);d.setAttribute('data-density',s.density==='compact'?'compact':'cozy');var dk=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.getElementById('theme-color-meta').setAttribute('content',dk?'#0a0d12':'#eff1f4');if(/^http/.test(location.protocol))(l==='ar'?['amiri-ar-400','readex-ar']:['readex-la']).forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k);});}catch(e){}</script>
 <title>فهرست — Fihrist</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,6 +17,7 @@
 <link rel="mask-icon" href="favicon.svg" color="#171c1a">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/stage.css">
 </head>
 <body class="is-booting">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sl-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".17"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs></svg>
@@ -35,6 +36,8 @@
   </nav>
 </header>
 
+<div class="spine" id="spine" aria-hidden="true"><span class="spine__tip" id="spine-tip"></span><canvas id="spine-canvas"></canvas></div>
+
 <div id="stick-sentinel" aria-hidden="true" style="height:1px"></div>
 <div class="seek-wrap" id="seek-wrap" role="search">
   <div class="seek">
@@ -49,11 +52,12 @@
       <button class="seek__clear" id="seek-clear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
     </label>
   </div>
-  <nav class="tabs" id="tabs" role="tablist"><span class="tabs__ink" id="tabs-ink" aria-hidden="true"></span></nav>
 </div>
 
 <div id="live" class="sr-only" aria-live="polite"></div>
 
+<div class="stage">
+<nav class="tabs" id="tabs" role="tablist"><span class="tabs__ink" id="tabs-ink" aria-hidden="true"></span></nav>
 <main class="index" id="index">
   <section class="shelf" id="shelf" aria-labelledby="shelf-title" hidden>
     <div class="shelf__head"><h2 class="shelf__title" id="shelf-title"></h2><button class="shelf__hide" id="shelf-hide" type="button"></button></div>
@@ -72,6 +76,7 @@
     <span id="foot-data"></span>
   </footer>
 </main>
+</div>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
   <div class="sheet__scrim" id="sheet-scrim"></div>
@@ -100,6 +105,7 @@
 <script defer src="js/strings.js"></script>
 <script defer src="js/motion.js"></script>
 <script defer src="js/app.js"></script>
+<script defer src="js/spine.js"></script>
 <script defer src="js/palette.js"></script>
 <script defer src="js/ui.js"></script>
 <script defer src="js/qr.js"></script>
