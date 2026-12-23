@@ -20,7 +20,9 @@
 <link rel="stylesheet" href="css/stage.css">
 </head>
 <body class="is-booting">
-<header class="head" id="app-head">
+<div id="stick-sentinel" aria-hidden="true" style="height:1px"></div>
+<div class="deck" id="seek-wrap">
+<header class="deck__row">
   <div class="brand">
     <svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><path class="bg" d="M32 0C54.4 0 64 9.6 64 32S54.4 64 32 64 0 54.4 0 32 9.6 0 32 0Z"/><path class="rim" fill="none" d="M32 .5C54 .5 63.5 10 63.5 32S54 63.5 32 63.5.5 54 .5 32 10 .5 32 .5Z"/><g transform="translate(-1.4 1.6)"><path class="ln" fill-rule="evenodd" d="M42.6 22.4A7.4 7.4 0 0 1 50 29.8V35.6C50 43.6 43.8 48.4 34 48.4 21.6 48.4 13.8 42 12.6 30.6c-.1-.9 1.1-1.2 1.4-.4C16.6 38.6 23 43 32.2 43c5.2 0 8.8-1.9 11-5.8A7.4 7.4 0 0 1 42.6 22.4ZM42.7 26.5a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path class="dt" d="M42.6 8.2 47.4 13 42.6 17.8 37.8 13Z"/></g></svg>
     <div>
@@ -29,17 +31,11 @@
     </div>
   </div>
   <nav class="controls" aria-label="Preferences">
-    <button class="ctrl" id="sound-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2l4.8 4v-13l-4.800 4z"/><path class="wv" d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a7.800 7.800 0 0 1 0 11"/><path class="mu" d="m16 9.800 4.400 4.400M20.400 9.800 16 14.200"/></svg></button>
     <button class="ctrl" id="theme-btn" type="button"></button>
     <button class="ctrl" id="lang-btn" type="button"></button>
     <button class="ctrl" id="settings-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
   </nav>
-  <div class="spine" id="spine" aria-hidden="true"><canvas id="spine-canvas"></canvas><span class="spine__tip" id="spine-tip"></span></div>
-</header>
-
-<div id="stick-sentinel" aria-hidden="true" style="height:1px"></div>
-<div class="seek-wrap" id="seek-wrap" role="search">
-  <div class="seek">
+  <div class="seek" role="search">
     <label class="seek__field has-hint" id="seek-field">
       <svg class="seek__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="seek" class="seek__input" type="search" role="combobox" aria-expanded="true" aria-controls="listbox" aria-autocomplete="list" aria-activedescendant="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
@@ -55,12 +51,13 @@
       <button class="views__b" type="button" data-view="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v4H3zM9 4h12v4H9zM3 10h4v4H3zM9 10h12v4H9zM3 16h4v4H3zM9 16h12v4H9z"/></svg></button>
     </div>
   </div>
+</header>
+<nav class="tabs" id="tabs" role="tablist"><span class="tabs__ink" id="tabs-ink" aria-hidden="true"></span></nav>
 </div>
 
 <div id="live" class="sr-only" aria-live="polite"></div>
 
 <div class="stage">
-<nav class="tabs" id="tabs" role="tablist"><span class="tabs__ink" id="tabs-ink" aria-hidden="true"></span></nav>
 <main class="index" id="index">
   <section class="shelf" id="shelf" aria-labelledby="shelf-title" hidden>
     <div class="shelf__head"><h2 class="shelf__title" id="shelf-title"></h2><button class="shelf__hide" id="shelf-hide" type="button"></button></div>
@@ -92,6 +89,7 @@
         <div class="sheet__host" id="sheet-host"></div>
       </div>
       <span class="sheet__flag" id="sheet-flag" hidden></span>
+      <button class="sheet__x" id="sheet-x" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </header>
     <div id="sheet-body"></div>
   </section>

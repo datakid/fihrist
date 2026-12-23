@@ -256,12 +256,14 @@ F.renderTabs = function () {
   TAB_LIST = list;
   Array.prototype.slice.call(tabsEl.querySelectorAll('.tab')).forEach(function (t) { t.remove(); });
   list.forEach(function (x) {
-    var b = el('button', 'tab', tabsEl); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = x.id; b.id = 'tab-' + x.id;
+    var b = el('button', GMETA[x.id] && GMETA[x.id].id ? 'tab tab--g' : 'tab', tabsEl); b.style.setProperty('--n', x.n); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.tab = x.id; b.id = 'tab-' + x.id;
     b.setAttribute('aria-selected', x.id === store.tab ? 'true' : 'false'); b.tabIndex = x.id === store.tab ? 0 : -1;
     el('span', 'tab__t', b).textContent = x.label;
     if (GMETA[x.id] && GMETA[x.id].mine) el('span', 'tab__d', b);
     el('span', 'tab__n', b).textContent = num(x.n);
+    b.insertAdjacentHTML('beforeend', '<svg class="tab__l" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q50 8 100 8"/></svg><i class="tab__f" aria-hidden="true"></i>');
   });
+  if (F.spine && order.length) F.spine.sync(document.body.classList.contains('is-cmd') ? null : order);
   slideTabs(tabsInk._cur == null || tabsInk._cur === store.tab);
   var cur = $('tab-' + store.tab);
   if (cur && cur.scrollIntoView) cur.scrollIntoView({ inline: 'nearest', block: 'nearest' });
@@ -534,7 +536,7 @@ F.noteVisit = function (r, v) {
 };
 function insetFor(rc) {
   var pr = plateEl.getBoundingClientRect();
-  return 'inset(' + (rc.top - pr.top) + 'px ' + (pr.right - rc.right) + 'px ' + (pr.bottom - rc.bottom) + 'px ' + (rc.left - pr.left) + 'px round 30px)';
+  return 'inset(' + (rc.top - pr.top) + 'px ' + (pr.right - rc.right) + 'px ' + (pr.bottom - rc.bottom) + 'px ' + (rc.left - pr.left) + 'px round 20px)';
 }
 var FULL = 'inset(0px 0px 0px 0px round 0px)';
 F.openTool = function (r, v, mode, fromEl) {

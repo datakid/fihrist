@@ -1,13 +1,15 @@
-# فهرست — Fihrist v8.0
+# فهرست — Fihrist v9.0
 
 A bilingual (Arabic / English) keyboard-first index of pharmacy and insurance tools. Opens from `file://` with no server; when it is served over http(s) it installs as an app, works offline and updates itself from `fihrist.json`.
 
 ## Status of this copy
-Full copy of the `beta` branch of github.com/datakid/fihrist with the v8 visual layer. The entry page is `index.html`. Not deployed, and not pushed to GitHub.
+Copy of the default branch of github.com/datakid/fihrist with the v9 visual layer. The entry page is `index.html`. Not deployed, and not pushed to GitHub.
+
+An earlier export of this working copy lost every file that was unchanged from the GitHub baseline (`js/data.js`, `js/glyphs.js`, `js/motion.js`, `js/qr.js`, `js/xlsx.js`, `js/mine-core.js`, `js/mine-ui.js`, `fonts/`, `icons/`, `manifest.webmanifest`, `favicon.svg`, `fihrist.json`, `fihrist.schema.json`, `templates/`, `package.json`, and most of `tools/`), so `index.html` 404'd on four scripts and the app never left `is-booting`. This copy restores those files from the GitHub `main` baseline; the v9-modified files are untouched.
 
 Still to do before release:
-- Run `node tools/build.js` to stamp `sw.js`; its version was set by hand here. Then run `node tools/build.js --check`.
-- Take new `qa/` baselines. The stored pixel measurements describe the old layout.
+- [x] Run `node tools/build.js` to stamp `sw.js`. Then run `node tools/build.js --check`. Both done: `lint ok (37 files)`, `ok 28/28`, `ok 132/132`, `ok 22/22`, `in sync (revision 18, 45 tools, fihrist-shell-231c231d96)`. (Regenerate the tool fixtures first with `node tools/fixtures/make-big.js`; they are not committed.)
+- [ ] Take new `qa/` baselines. The stored pixel measurements describe the old layout.
 
 ## Files
 | Path | Role |
@@ -44,8 +46,8 @@ Still to do before release:
 | `js/qr.js` | A small QR encoder (byte mode, error correction M, versions 1–6) used by the tool sheet |
 | `css/tokens.css` | Colour, spacing, radius, motion and type tokens |
 | `css/app.css` | Base component styles |
-| `css/stage.css` | The v8 layout and look, loaded after `app.css`: header, word, sidebar, card grid, index list |
-| `js/spine.js` | The word فهرست as an instrument: string physics, dots, plucking and sound. Redrawn only while something moves and it is on screen |
+| `css/stage.css` | The v9 layout and look, loaded after `app.css`: header, section lines, card grid, list, settings drawer |
+| `js/spine.js` | The section lines: match counts, match fill and the small hover flex. Runs only while a line is moving |
 | `fihrist.schema.json` | JSON Schema for `fihrist.json`: completion, bilingual hovers (with colour tables), snippets and plain-language errors in VS Code and any editor that supports JSON Schema |
 
 ## Editing in VS Code
@@ -95,14 +97,13 @@ Rule for aliases: a word that points at ONE version goes in that variant's `alia
 - Preferences sync live across open tabs (`storage` event). Old v2, v3 and v4 preferences migrate automatically and the old keys are left in place.
 - Installable app with offline support. Offline/online toasts. Print styles. Reduced-motion (system setting or in-app) and forced-colors support.
 
-## Design system (v8)
-- **The word:** فهرست is set in Amiri on a canvas. Its long joining stroke (the kashida) opens into one string per section, with one dot per tool. Crossing a string catches it, and letting go plucks it. Sections with no match fold back into the stroke. Clicking a dot selects its tool; clicking elsewhere strums. The lettering stays Arabic in both languages.
-- **Sound:** off by default, toggled in the header. Notes are generated in the browser in maqam Rast, so there are no audio files.
+## Design system (v9)
+- **Section lines:** one row under the search bar. Line length follows the number of tools; during a search each line fills with its share of matches and empty sections fade.
+- **Settings:** a side drawer on wide screens and a bottom sheet on phones. The v8 word instrument and its sound were removed.
 - **Colour:** cool grey canvas, near-black ink, eight muted pigments and one madder accent for the letter dots and the selected tool.
-- **List view:** set like a book index, with dots leading to each number.
 - **Motion:** `--glide` and `--spring` are sampled spring curves, mirrored as `M.GLIDE` and `M.SPRING` in `js/motion.js`.
-- **Layout:** the word, a sticky search bar, a section sidebar from 1000 px, and a card grid that adds columns with width. Off-screen cards skip layout and paint through `content-visibility`.
-- **Selection:** `.caret` is one outline that slides between cards.
+- **Layout:** one sticky header (name, search, controls, section lines) and a card grid that adds columns with width. Off-screen cards skip layout and paint through `content-visibility`.
+- **Selection:** `.caret` is one soft halo in the tool colour that slides between cards.
 - The notes below come from v5.6. Where they mention leaders, a ruled margin, rubric bands or glass blur, `css/stage.css` replaces them.
 - **Seals:** every tool is struck on the same squircle as the app seal, in its own pigment, with a tonal wash, a 1.6 line and one gold diamond. To add a drawing, add a line to `G` in `js/glyphs.js` keyed by the tool `id`: `[line path, wash path, diamond x, diamond y, diamond size]` on a 24 grid. With no drawing the tool gets a first-letter seal, so new tools and personal links never look unfinished. A tool can borrow a drawing with `"glyph": "letters"` in `fihrist.json`. Seals are mounted only near the viewport.
 - **Leaders:** index dots run from the description to the host, and take the pigment on hover and selection.

@@ -13,7 +13,6 @@ var DEFS = [
   { id: 'lang.toggle', icon: 'globe', kw: ['language', 'lang', 'arabic', 'english', 'logha', 'لغة', 'عربي', 'انجليزي', 'عربية'], kbd: '⌥L', val: function (s) { return store.lang === 'ar' ? s.langName.ar : s.langName.en; }, run: function () { A().toggleLang(); } },
   { id: 'view.cards', icon: 'layers', kw: ['view', 'cards', 'grid', 'عرض', 'بطاقات', 'شبكة'], kbd: '⌥V', cur: function () { return store.view === 'cards'; }, run: function () { A().setView('cards'); } },
   { id: 'view.list', icon: 'dens1', kw: ['view', 'list', 'rows', 'عرض', 'قائمة', 'سطور'], kbd: '⌥V', cur: function () { return store.view === 'list'; }, run: function () { A().setView('list'); } },
-  { id: 'sound.toggle', icon: 'motion', kw: ['sound', 'strings', 'music', 'audio', 'mute', 'صوت', 'أوتار', 'موسيقى'], val: function (s) { return store.sound ? s.on : s.off; }, run: function () { A().setSound(!store.sound); } },
   { id: 'density.cozy', icon: 'dens1', kw: ['density', 'cozy', 'comfortable', 'spacing', 'كثافة', 'مريح'], cur: function () { return store.density === 'cozy'; }, run: function () { A().setDensity('cozy'); } },
   { id: 'density.compact', icon: 'dens2', kw: ['density', 'compact', 'dense', 'small', 'كثافة', 'مضغوط'], cur: function () { return store.density === 'compact'; }, run: function () { A().setDensity('compact'); } },
   { id: 'open.same', icon: 'go', kw: ['open', 'same tab', 'here', 'فتح', 'نفس التبويب'], cur: function () { return !store.newTab; }, run: function () { A().setOpenIn(false); } },
