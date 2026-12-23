@@ -1,8 +1,8 @@
 (function () {
 'use strict';
 var F = window.F = {};
-F.VERSION = '7.0';
-F.NEWS_ID = '7.0';
+F.VERSION = '8.0';
+F.NEWS_ID = '8.0';
 var KEY = 'fihrist:v5', DKEY = 'fihrist:data:v5', LEGACY_KEYS = ['fihrist:v4', 'fihrist:v3', 'fihrist:v2'], LEGACY_DKEY = 'fihrist:data:v4';
 var PIGMENTS = ['indigo', 'verdigris', 'madder', 'orpiment', 'lapis', 'malachite', 'tyrian', 'bone'];
 var ICONS_OK = { layers: 1, calc: 1, flask: 1, printer: 1, star: 1, box: 1, pill: 1, chart: 1, doc: 1 };

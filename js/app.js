@@ -534,7 +534,7 @@ F.noteVisit = function (r, v) {
 };
 function insetFor(rc) {
   var pr = plateEl.getBoundingClientRect();
-  return 'inset(' + (rc.top - pr.top) + 'px ' + (pr.right - rc.right) + 'px ' + (pr.bottom - rc.bottom) + 'px ' + (rc.left - pr.left) + 'px round 14px)';
+  return 'inset(' + (rc.top - pr.top) + 'px ' + (pr.right - rc.right) + 'px ' + (pr.bottom - rc.bottom) + 'px ' + (rc.left - pr.left) + 'px round 30px)';
 }
 var FULL = 'inset(0px 0px 0px 0px round 0px)';
 F.openTool = function (r, v, mode, fromEl) {
@@ -626,7 +626,7 @@ F.themeSwitch = function (fn, origin) {
   var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   var t = document.startViewTransition(fn);
   t.ready.then(function () {
-    root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 420, easing: M.EASE_OUT, pseudoElement: '::view-transition-new(root)' });
+    root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 760, easing: M.GLIDE, pseudoElement: '::view-transition-new(root)' });
   }, function () {});
 };
 F.fadeSwap = function (fn) {
@@ -668,7 +668,7 @@ F.toast = function (msg, actLabel, actFn, ms) {
     if (toastAnim) { toastAnim.cancel(); toastAnim = null; }
     build();
     toastEl.classList.add('is-visible');
-    if (M.ok()) toastAnim = toastBody.animate([{ opacity: 0, transform: 'translateY(16px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: M.SPRING });
+    if (M.ok()) toastAnim = toastBody.animate([{ opacity: 0, transform: 'translateY(20px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 640, easing: M.SPRING });
     toastShown = true;
   }
   toastT = setTimeout(toastHide, dur);

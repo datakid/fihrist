@@ -4,14 +4,17 @@ var F = window.F, store = F.store, root = document.documentElement;
 var M = F.motion = {};
 var mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
 var EASE_OUT = 'cubic-bezier(.16,1,.3,1)';
-var SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+var SPRING = 'cubic-bezier(.34,1.3,.64,1)';
+var GLIDE = 'cubic-bezier(.22,.9,.24,1)';
 try {
   if (window.CSS && CSS.supports && CSS.supports('animation-timing-function', 'linear(0, 1)')) {
-    SPRING = 'linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.067,1.099 24.3%,1.106 26.5%,1.097,1.07 32%,1.024 37.4%,1.003 41.4%,.99 45.4%,.991 52.5%,1.001 67.2%,1)';
+    SPRING = 'linear(0,.135 5%,.397 10%,.653 15%,.846 20%,.965 25%,1.025 30%,1.045 35%,1.043 40%,1.02 50%,1.003 60%,.999 75%,1)';
+    GLIDE = 'linear(0,.076 5%,.228 10%,.391 15%,.537 20%,.658 25%,.751 30%,.822 35%,.874 40%,.939 50%,.971 60%,.987 70%,.994 80%,.997 90%,1)';
   }
 } catch (e) {}
 M.EASE_OUT = EASE_OUT;
 M.SPRING = SPRING;
+M.GLIDE = GLIDE;
 
 M.ok = function () { return !(mqReduce.matches || store.motion === 'reduced'); };
 M.apply = function () {
@@ -86,11 +89,11 @@ M.flip = function (nodes, mutateFn, opts) {
         if (first.has(node)) {
           dx = ft.x - lt.x; dy = ft.y - lt.y;
           if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
-          anim = node.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: opts.duration || 460, easing: EASE_OUT });
+          anim = node.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: opts.duration || 640, easing: GLIDE });
         } else {
           del = opts.stagger ? Math.min(fresh, opts.cap || 10) * opts.stagger : 0;
           fresh++;
-          anim = node.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: del, easing: EASE_OUT, fill: 'backwards' });
+          anim = node.animate([{ opacity: 0, transform: 'translateY(14px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: del, easing: GLIDE, fill: 'backwards' });
         }
         h.anim = anim; plays.push(anim.finished.catch(function () {})); k++;
         (function (a, hh) { a.onfinish = function () { if (hh.anim === a) hh.anim = null; }; })(anim, h);
@@ -134,8 +137,8 @@ function slideWrite(ind, xy, now) {
   if (tween) {
     var f0 = { transform: 'translate(' + from.x + 'px,' + from.y + 'px)', width: from.w + 'px' }, f1 = { transform: t, width: to.w + 'px' };
     if (xy) { f0.height = from.h + 'px'; f1.height = to.h + 'px'; }
-    var dur = Math.round(Math.min(420, 200 + Math.hypot(to.x - from.x, to.y - from.y) * .4));
-    var anim = ind.animate([f0, f1], { duration: dur, easing: EASE_OUT });
+    var dur = Math.round(Math.min(620, 380 + Math.hypot(to.x - from.x, to.y - from.y) * .4));
+    var anim = ind.animate([f0, f1], { duration: dur, easing: GLIDE });
     ind._slide = anim;
     ind.classList.add('is-moving');
     var done = function () { if (ind._slide === anim) { ind._slide = null; endMove(ind); } };

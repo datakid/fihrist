@@ -24,10 +24,10 @@ window.F.STR = {
     behaviour: 'السلوك', prefs: 'التفضيلات', motion: 'الحركة', motionAuto: 'تلقائي', motionReduced: 'مخففة',
     commands: 'الأوامر', cmdHint: 'اكتب ‎>‎ للأوامر', cmdDone: 'تم',
     qr: 'رمز QR', back: 'رجوع', scopeAll: 'كل الأقسام', swNew: 'نسخة جديدة من فهرست', reload: 'إعادة التحميل',
-    whatsNewTitle: 'الجديد في الإصدار ٧', whatsNewToast: 'فهرست ٧ · ورق وأوتار', see: 'عرض', last14: 'آخر ١٤ يومًا',
+    whatsNewTitle: 'الجديد في الإصدار ٨', whatsNewToast: 'فهرست ٨ · الكلمة صارت آلة', see: 'عرض', last14: 'آخر ١٤ يومًا',
     gHint: 'g… اضغط حرف الأداة', current: 'الحالي', on: 'مفعّل', off: 'متوقف', langName: { ar: 'العربية', en: 'الإنجليزية' },
     qrScan: 'امسح الرمز لفتح الرابط على هاتفك', qrLong: 'الرابط أطول من أن يُرمَّز', guess: 'أقرب تطابق للوصف', mine: 'روابطي', mineAdd: 'إضافة رابط', mineImport: 'استيراد ملف', mineTplX: 'قالب Excel', mineTplC: 'قالب CSV', mineExX: 'تصدير Excel', mineExC: 'تصدير CSV', mineExJ: 'تصدير JSON', mineClear: 'حذف كل روابطي', mineEdit: 'تعديل', mineDel: 'حذف', openLink: 'فتح هذا الرابط', addLink: 'إضافة إلى روابطي',
-    whatsNew: ['لكل أداة لوحة من الورق المقصوص بلونها', 'الخطوط الملونة صارت أوتارًا تهتز تحت المؤشر، ولها صوت تفعّله من الإعدادات', 'عرض القائمة بجانب البطاقات، والتبديل بـ ⌥V', 'قسمان جديدان: أدوات المطورين والترفيه', 'بياناتك وروابطك واختصاراتك كما هي'],
+    whatsNew: ['كشيدة «فهرست» تنفرد إلى أوتار، وتر لكل قسم ونقطة لكل أداة', 'اسحب الوتر واتركه ليهتز، وشغّل الصوت من الزر أعلى الصفحة', 'عند البحث تعود الأوتار التي لا نتائج فيها إلى الكلمة', 'ألوان أهدأ وزوايا مستديرة وحركة أنعم', 'القائمة صارت فهرس كتاب بنقاط تصل الاسم برقمه', 'بياناتك وروابطك واختصاراتك كما هي'],
     cmd: {
       'theme.system': 'المظهر: تلقائي', 'theme.light': 'المظهر: فاتح', 'theme.dark': 'المظهر: داكن', 'lang.toggle': 'اللغة: تبديل',
       'density.cozy': 'الكثافة: مريح', 'density.compact': 'الكثافة: مضغوط', 'open.same': 'الفتح: نفس التبويب', 'open.new': 'الفتح: تبويب جديد',
@@ -35,7 +35,7 @@ window.F.STR = {
       'data.check': 'البيانات: البحث عن تحديث', 'data.import': 'البيانات: استيراد ملف', 'data.export': 'البيانات: تصدير', 'data.revert': 'البيانات: العودة للمدمجة',
       'mine.add': 'روابطي: إضافة رابط', 'mine.import': 'روابطي: استيراد ملف', 'mine.template': 'روابطي: تنزيل القالب', 'mine.export': 'روابطي: تصدير',
       'prefs.export': 'التفضيلات: نسخ احتياطي', 'prefs.import': 'التفضيلات: استعادة', 'history.clear': 'السجل: مسح', 'view.cards': 'العرض: بطاقات', 'view.list': 'العرض: قائمة', 'sound.toggle': 'صوت الأوتار: تشغيل أو إيقاف',
-      'keys.show': 'عرض الاختصارات', 'whatsnew.show': 'الجديد في الإصدار ٧'
+      'keys.show': 'عرض الاختصارات', 'whatsnew.show': 'الجديد في الإصدار ٨'
     }
   },
   en: {
@@ -63,10 +63,10 @@ window.F.STR = {
     behaviour: 'Behaviour', prefs: 'Preferences', motion: 'Motion', motionAuto: 'Auto', motionReduced: 'Reduced',
     commands: 'Commands', cmdHint: 'Type > for commands', cmdDone: 'Done',
     qr: 'QR code', back: 'Back', scopeAll: 'All sections', swNew: 'New version of Fihrist', reload: 'Reload',
-    whatsNewTitle: "What's new in v7", whatsNewToast: 'Fihrist 7 · paper and strings', see: 'See', last14: 'Last 14 days',
+    whatsNewTitle: "What's new in v8", whatsNewToast: 'Fihrist 8 · the word is the instrument', see: 'See', last14: 'Last 14 days',
     gHint: 'g… press a tool key', current: 'Current', on: 'On', off: 'Off', langName: { ar: 'Arabic', en: 'English' },
     qrScan: 'Scan to open this link on your phone', qrLong: 'This link is too long for a QR code', guess: 'Best match for your description', mine: 'My links', mineAdd: 'Add link', mineImport: 'Import file', mineTplX: 'Excel template', mineTplC: 'CSV template', mineExX: 'Export Excel', mineExC: 'Export CSV', mineExJ: 'Export JSON', mineClear: 'Remove all my links', mineEdit: 'Edit', mineDel: 'Delete', openLink: 'Open this link', addLink: 'Add to My links',
-    whatsNew: ['Every tool has its own cut-paper artwork in its own colour', 'The coloured lines are now strings that vibrate under the pointer, with sound you can turn on in Settings', 'A list view sits beside the cards; switch with ⌥V', 'Two new sections: Developer and Entertainment', 'Your data, links and shortcuts are unchanged'],
+    whatsNew: ['The long stroke in فهرست opens into strings: one per section, one dot per tool', 'Pull a string and let go to pluck it; turn on sound with the button at the top', 'When you search, strings with no match fold back into the word', 'Quieter colours, rounded shapes and smoother motion', 'The list now reads like a book index, with dots leading to each number', 'Your data, links and shortcuts are unchanged'],
     cmd: {
       'theme.system': 'Theme: Auto', 'theme.light': 'Theme: Light', 'theme.dark': 'Theme: Dark', 'lang.toggle': 'Language: Switch',
       'density.cozy': 'Density: Cozy', 'density.compact': 'Density: Compact', 'open.same': 'Open in: Same tab', 'open.new': 'Open in: New tab',
@@ -74,7 +74,7 @@ window.F.STR = {
       'data.check': 'Data: Check for update', 'data.import': 'Data: Import file', 'data.export': 'Data: Export', 'data.revert': 'Data: Revert to built-in',
       'mine.add': 'My links: Add a link', 'mine.import': 'My links: Import a file', 'mine.template': 'My links: Download the template', 'mine.export': 'My links: Export',
       'prefs.export': 'Preferences: Back up', 'prefs.import': 'Preferences: Restore', 'history.clear': 'History: Clear', 'view.cards': 'View: Cards', 'view.list': 'View: List', 'sound.toggle': 'String sound: On or off',
-      'keys.show': 'Show shortcuts', 'whatsnew.show': "What's new in v7"
+      'keys.show': 'Show shortcuts', 'whatsnew.show': "What's new in v8"
     }
   }
 };

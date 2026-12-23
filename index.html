@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="theme-color-meta" content="#dce4dd">
+<meta name="theme-color" id="theme-color-meta" content="#e5e8ea">
 <meta name="description" content="فهرست — فهرس أدوات الصيدلية والتأمين. Fihrist — an index of pharmacy and insurance tools.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="فهرست">
-<script>try{var s=JSON.parse(localStorage.getItem('fihrist:v5')||localStorage.getItem('fihrist:v4')||localStorage.getItem('fihrist:v3')||localStorage.getItem('fihrist:v2')||'{}'),l=s.lang||'ar',th=s.theme||'system',d=document.documentElement;if(s.motion==='reduced')d.setAttribute('data-motion','reduced');if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add('no-glass');d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.setAttribute('data-theme',th);d.setAttribute('data-density',s.density==='compact'?'compact':'cozy');d.setAttribute('data-view',s.view==='list'?'list':'cards');var dk=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.getElementById('theme-color-meta').setAttribute('content',dk?'#121815':'#dce4dd');if(/^http/.test(location.protocol))(l==='ar'?['amiri-ar-400','readex-ar']:['readex-la']).forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k);});}catch(e){}</script>
+<script>try{var s=JSON.parse(localStorage.getItem('fihrist:v5')||localStorage.getItem('fihrist:v4')||localStorage.getItem('fihrist:v3')||localStorage.getItem('fihrist:v2')||'{}'),l=s.lang||'ar',th=s.theme||'system',d=document.documentElement;if(s.motion==='reduced')d.setAttribute('data-motion','reduced');if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add('no-glass');d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.setAttribute('data-theme',th);d.setAttribute('data-density',s.density==='compact'?'compact':'cozy');d.setAttribute('data-view',s.view==='list'?'list':'cards');var dk=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.getElementById('theme-color-meta').setAttribute('content',dk?'#14171a':'#e5e8ea');if(/^http/.test(location.protocol))(l==='ar'?['amiri-ar-400','readex-ar']:['amiri-ar-400','readex-la']).forEach(function(f){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='';k.href='fonts/'+f+'.woff2';document.head.appendChild(k);});}catch(e){}</script>
 <title>فهرست — Fihrist</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-180.png">
-<link rel="mask-icon" href="favicon.svg" color="#171c1a">
+<link rel="mask-icon" href="favicon.svg" color="#1b2126">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/stage.css">
@@ -28,12 +28,13 @@
       <span class="brand__sub" id="brand-sub"></span>
     </div>
   </div>
-  <div class="spine" id="spine" aria-hidden="true"><canvas id="spine-canvas"></canvas><span class="spine__tip" id="spine-tip"></span></div>
   <nav class="controls" aria-label="Preferences">
+    <button class="ctrl" id="sound-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2l4.8 4v-13l-4.800 4z"/><path class="wv" d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a7.800 7.800 0 0 1 0 11"/><path class="mu" d="m16 9.800 4.400 4.400M20.400 9.800 16 14.200"/></svg></button>
     <button class="ctrl" id="theme-btn" type="button"></button>
     <button class="ctrl" id="lang-btn" type="button"></button>
     <button class="ctrl" id="settings-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
   </nav>
+  <div class="spine" id="spine" aria-hidden="true"><canvas id="spine-canvas"></canvas><span class="spine__tip" id="spine-tip"></span></div>
 </header>
 
 <div id="stick-sentinel" aria-hidden="true" style="height:1px"></div>

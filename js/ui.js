@@ -65,8 +65,8 @@ function animateIn() {
   sheetPanel.scrollTop = 0;
   if (!M.ok()) return;
   scrimEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
-  if (mobile()) sheetPanel.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 420, easing: M.SPRING });
-  else sheetPanel.animate([{ opacity: 0, transform: 'translateY(12px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: M.EASE_OUT });
+  if (mobile()) sheetPanel.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 620, easing: M.GLIDE });
+  else sheetPanel.animate([{ opacity: 0, transform: 'translateY(22px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 560, easing: M.GLIDE });
 }
 function show(focusEl) {
   closeToken++;
@@ -409,10 +409,10 @@ var A = F.actions = {
     M.flip(seen, function () {
       F.paintView();
       if (hold && scrollY > 0) window.scrollBy({ top: hold.getBoundingClientRect().top - y, behavior: 'instant' });
-    }, { list: listEl, holder: function (x) { return x._r || x; }, duration: 380 });
+    }, { list: listEl, holder: function (x) { return x._r || x; }, duration: 640 });
     requestAnimationFrame(F.recaret);
   },
-  setSound: function (on) { store.sound = !!on; F.persist(); if (on && F.spine) F.spine.wakeSound(); },
+  setSound: function (on) { store.sound = !!on; F.persist(); F.paintSound(); if (on && F.spine) F.spine.wakeSound(); },
   setMotion: function (v) { store.motion = v; F.persist(); M.apply(); },
   setOpenIn: function (b) { store.newTab = !!b; F.persist(); },
   toggleShelf: function () { store.shelf = !store.shelf; F.persist(); F.renderShelf(); F.toast(store.shelf ? T().shelfShow : T().shelfHidden); },
@@ -645,13 +645,19 @@ var themeBtn = $('theme-btn'), langBtn = $('lang-btn'), themeMeta = $('theme-col
 F.paintTheme = function () {
   root.setAttribute('data-theme', store.theme);
   var dark = store.theme === 'dark' || (store.theme === 'system' && mq.matches);
-  themeMeta.setAttribute('content', dark ? '#121815' : '#dce4dd');
+  themeMeta.setAttribute('content', dark ? '#14171a' : '#e5e8ea');
   themeBtn.innerHTML = svg(store.theme === 'system' ? 'system' : store.theme === 'dark' ? 'moon' : 'sun');
   el('span', '', themeBtn).textContent = T().theme[store.theme];
   themeBtn.setAttribute('aria-label', T().appearance + ': ' + T().theme[store.theme]);
 };
 if (mq.addEventListener) mq.addEventListener('change', function () { if (store.theme === 'system') F.paintTheme(); });
 themeBtn.addEventListener('click', A.cycleTheme);
+F.paintSound = function () {
+  var b = $('sound-btn'), s = T();
+  b.setAttribute('aria-pressed', store.sound ? 'true' : 'false');
+  b.setAttribute('aria-label', s.sound); b.title = s.sound + ' · ' + (store.sound ? s.on : s.off);
+};
+$('sound-btn').addEventListener('click', function () { A.setSound(!store.sound); });
 F.paintView = function () {
   var s = T();
   root.setAttribute('data-view', store.view);
@@ -667,10 +673,10 @@ F.paintChrome = function () {
   var s = T();
   root.lang = store.lang; root.dir = store.lang === 'ar' ? 'rtl' : 'ltr';
   root.setAttribute('data-density', store.density);
-  F.paintView();
+  F.paintView(); F.paintSound();
   document.title = store.lang === 'ar' ? 'فهرست — Fihrist' : 'Fihrist — فهرست';
   F.setText($('wordmark-text'), s.wordmark);
-  $('brand-sub').textContent = (store.lang === 'ar' ? 'FIHRIST' : 'فهرست\u200E') + ' · ' + F.DATA.length + ' TOOLS · R' + F.doc.revision;
+  $('brand-sub').textContent = num(F.DATA.length) + ' ' + s.tools;
   langBtn.textContent = s.lang; langBtn.setAttribute('aria-label', s.lang + ' — ' + s.langAria);
   $('settings-btn').setAttribute('aria-label', s.settings); $('settings-btn').title = s.settings;
   seekEl.placeholder = s.placeholder; seekEl.setAttribute('aria-label', s.placeholder); startHints(); seekEl.title = s.cmdHint; $('seek-clear').setAttribute('aria-label', s.clear);

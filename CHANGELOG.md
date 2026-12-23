@@ -1,5 +1,20 @@
 # Changelog
 
+## 8.0 — 2026-12-23
+
+### Added
+- **The word is the instrument.** The joining stroke of فهرست opens into one string per section, with one dot per tool. Strings can be pulled, plucked and strummed, and sections without a match fold back into the word.
+- Sound button in the header.
+
+### Changed
+- Strings use a simulated wave instead of a fixed wobble, and the sound has a new plucked tone with a body and room.
+- Low-chroma palette in light and dark, and rounded shapes throughout, including the tool artwork.
+- Longer spring-based easing for cards, selection, sheets and theme changes.
+- List view is set like a book index, with dots leading to each number.
+
+### Kept
+- Search code, shortcuts, storage keys and `fihrist.json` are unchanged.
+
 ## 6.0 — 2026-12-22
 
 ### Added
