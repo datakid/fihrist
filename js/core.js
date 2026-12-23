@@ -1,13 +1,13 @@
 (function () {
 'use strict';
 var F = window.F = {};
-F.VERSION = '6.0';
-F.NEWS_ID = '5.6';
+F.VERSION = '7.0';
+F.NEWS_ID = '7.0';
 var KEY = 'fihrist:v5', DKEY = 'fihrist:data:v5', LEGACY_KEYS = ['fihrist:v4', 'fihrist:v3', 'fihrist:v2'], LEGACY_DKEY = 'fihrist:data:v4';
 var PIGMENTS = ['indigo', 'verdigris', 'madder', 'orpiment', 'lapis', 'malachite', 'tyrian', 'bone'];
 var ICONS_OK = { layers: 1, calc: 1, flask: 1, printer: 1, star: 1, box: 1, pill: 1, chart: 1, doc: 1 };
 
-var store = { v: 5, theme: 'system', lang: 'ar', tab: 'all', density: 'cozy', newTab: false, pins: [], visits: {}, lastVariant: {}, shelf: true, motion: 'auto', seenWhatsNew: '' };
+var store = { v: 5, theme: 'system', lang: 'ar', tab: 'all', density: 'cozy', view: 'cards', sound: false, newTab: false, pins: [], visits: {}, lastVariant: {}, shelf: true, motion: 'auto', seenWhatsNew: '' };
 var THEMES = ['system', 'light', 'dark'], LANGS = ['ar', 'en'], DENSITIES = ['cozy', 'compact'], MOTIONS = ['auto', 'reduced'];
 function isObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
 function finite(n) { return typeof n === 'number' && isFinite(n); }
@@ -42,6 +42,8 @@ function sanitize(src) {
   if (THEMES.indexOf(src.theme) !== -1) out.theme = src.theme;
   if (DENSITIES.indexOf(src.density) !== -1) out.density = src.density;
   if (MOTIONS.indexOf(src.motion) !== -1) out.motion = src.motion;
+  if (src.view === 'cards' || src.view === 'list') out.view = src.view;
+  if (typeof src.sound === 'boolean') out.sound = src.sound;
   if (typeof src.tab === 'string') out.tab = src.tab;
   if (typeof src.newTab === 'boolean') out.newTab = src.newTab;
   if (typeof src.shelf === 'boolean') out.shelf = src.shelf;

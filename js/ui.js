@@ -305,12 +305,14 @@ F.openSettings = function () {
   head(s.settings, 'FIHRIST · v' + F.VERSION + ' · R' + F.doc.revision + ' · ' + s.source[F.docSrc]);
   var a = card(s.appearance);
   seg(a, s.appearance, [['system', s.theme.system], ['light', s.theme.light], ['dark', s.theme.dark]], store.theme, function (v) { A.setTheme(v); }, true);
+  seg(a, s.view, [['cards', s.viewCards], ['list', s.viewList]], store.view, function (v) { A.setView(v); });
   seg(a, s.density, [['cozy', s.cozy], ['compact', s.compact]], store.density, function (v) { A.setDensity(v); });
   seg(a, s.motion, [['auto', s.motionAuto], ['reduced', s.motionReduced]], store.motion, function (v) { A.setMotion(v); });
   var b = card(s.behaviour);
   seg(b, s.openIn, [['0', s.sameTab], ['1', s.otherTab]], store.newTab ? '1' : '0', function (v) { A.setOpenIn(v === '1'); });
   var tw = el('div', 'tog-row', b);
   toggle(tw, s.shelfShow, store.shelf, function (v) { store.shelf = v; F.persist(); F.renderShelf(); });
+  toggle(tw, s.sound, store.sound, function (v) { A.setSound(v); });
   var c = card(s.data), ca = el('div', 'actions', c); ca.style.marginBlockStart = '0';
   act(ca, s.checkUpdate, 'sync', function () { A.checkUpdate(true); }, 'act--wide', null, !F.canFetch);
   if (F.swWaiting) act(ca, s.swNew + ' · ' + s.reload, 'sync', function () { F.swWaiting.postMessage({ type: 'SKIP_WAITING' }); }, 'act--wide');
@@ -394,6 +396,23 @@ var A = F.actions = {
     F.persist(); F.fadeSwap(function () { F.paintChrome(); F.render({ instant: true }); });
   },
   setDensity: function (v) { store.density = v; F.persist(); root.setAttribute('data-density', v); requestAnimationFrame(F.recaret); },
+  setView: function (v) {
+    if (v === store.view) return;
+    store.view = v; F.persist();
+    var nodes = Array.prototype.filter.call(listEl.children, function (x) { return !x.hidden && x.id !== 'caret'; }), edge = $('seek-wrap').getBoundingClientRect().bottom, hold = null, y = 0, seen = [];
+    nodes.forEach(function (x) {
+      var r = x.getBoundingClientRect();
+      if (r.bottom < edge || r.top > innerHeight) return;
+      seen.push(x);
+      if (!hold && r.top >= edge) { hold = x; y = r.top; }
+    });
+    M.flip(seen, function () {
+      F.paintView();
+      if (hold && scrollY > 0) window.scrollBy({ top: hold.getBoundingClientRect().top - y, behavior: 'instant' });
+    }, { list: listEl, holder: function (x) { return x._r || x; }, duration: 380 });
+    requestAnimationFrame(F.recaret);
+  },
+  setSound: function (on) { store.sound = !!on; F.persist(); if (on && F.spine) F.spine.wakeSound(); },
   setMotion: function (v) { store.motion = v; F.persist(); M.apply(); },
   setOpenIn: function (b) { store.newTab = !!b; F.persist(); },
   toggleShelf: function () { store.shelf = !store.shelf; F.persist(); F.renderShelf(); F.toast(store.shelf ? T().shelfShow : T().shelfHidden); },
@@ -575,6 +594,7 @@ addEventListener('keydown', function (e) {
     if (e.code === 'KeyP' && a && a.d) { e.preventDefault(); F.togglePin(a); return; }
     if (e.code === 'KeyC' && a && a.d) { e.preventDefault(); F.copyUrl(a); return; }
     if (e.code === 'KeyS') { e.preventDefault(); A.toggleShelf(); return; }
+    if (e.code === 'KeyV') { e.preventDefault(); A.setView(store.view === 'list' ? 'cards' : 'list'); return; }
     if (e.code === 'KeyT') { e.preventDefault(); A.cycleTheme(); return; }
     if (e.code === 'KeyL') { e.preventDefault(); A.toggleLang(); return; }
     if (/^Digit[1-9]$/.test(e.code)) { e.preventDefault(); F.tabAt(Number(e.code.slice(5)) - 1); return; }
@@ -625,17 +645,29 @@ var themeBtn = $('theme-btn'), langBtn = $('lang-btn'), themeMeta = $('theme-col
 F.paintTheme = function () {
   root.setAttribute('data-theme', store.theme);
   var dark = store.theme === 'dark' || (store.theme === 'system' && mq.matches);
-  themeMeta.setAttribute('content', dark ? '#0a0d12' : '#eff1f4');
+  themeMeta.setAttribute('content', dark ? '#121815' : '#dce4dd');
   themeBtn.innerHTML = svg(store.theme === 'system' ? 'system' : store.theme === 'dark' ? 'moon' : 'sun');
   el('span', '', themeBtn).textContent = T().theme[store.theme];
   themeBtn.setAttribute('aria-label', T().appearance + ': ' + T().theme[store.theme]);
 };
 if (mq.addEventListener) mq.addEventListener('change', function () { if (store.theme === 'system') F.paintTheme(); });
 themeBtn.addEventListener('click', A.cycleTheme);
+F.paintView = function () {
+  var s = T();
+  root.setAttribute('data-view', store.view);
+  $('views').setAttribute('aria-label', s.view);
+  $('views').querySelectorAll('button').forEach(function (b) {
+    var label = b.dataset.view === 'list' ? s.viewList : s.viewCards;
+    b.setAttribute('aria-pressed', b.dataset.view === store.view ? 'true' : 'false');
+    b.setAttribute('aria-label', label); b.title = label;
+  });
+};
+$('views').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) A.setView(b.dataset.view); });
 F.paintChrome = function () {
   var s = T();
   root.lang = store.lang; root.dir = store.lang === 'ar' ? 'rtl' : 'ltr';
   root.setAttribute('data-density', store.density);
+  F.paintView();
   document.title = store.lang === 'ar' ? 'فهرست — Fihrist' : 'Fihrist — فهرست';
   F.setText($('wordmark-text'), s.wordmark);
   $('brand-sub').textContent = (store.lang === 'ar' ? 'FIHRIST' : 'فهرست\u200E') + ' · ' + F.DATA.length + ' TOOLS · R' + F.doc.revision;
@@ -755,7 +787,7 @@ document.body.classList.remove('is-booting');
   if (sealEl && !seen && M.ok()) {
     sealEl.classList.add('is-settling');
     F.order().slice(0, 9).forEach(function (r, i) {
-      if (r.mark) r.mark.animate([{ transform: 'scale(.72)' }, { transform: 'none' }], { duration: 620, delay: i * 28, easing: M.SPRING, fill: 'backwards' });
+      if (r.mark && r.mark.firstElementChild) r.mark.firstElementChild.animate([{ transform: 'scale(.72)' }, { transform: 'none' }], { duration: 620, delay: i * 28, easing: M.SPRING, fill: 'backwards' });
     });
     setTimeout(function () { sealEl.classList.remove('is-settling'); }, 700);
   }
