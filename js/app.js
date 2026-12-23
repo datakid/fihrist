@@ -79,7 +79,6 @@ F.target = function (d, v) {
 var target = F.target;
 F.hrefOf = function (d, v) {
   var tg = target(d, v);
-  if (tg.closed) return null;
   if (!F.isTemplate(tg.url)) return tg.url;
   return F.fillTemplate(tg.url, F.eng && F.eng.id === d.id ? $('seek').value : '');
 };
@@ -211,13 +210,13 @@ function paintRow(r) {
   r.why.hidden = true; setText(r.why, '');
   setText(r.title, L(d));
   setText(r.desc, descOf(d, tg));
-  setText(r.host, tg.closed ? '' : shortHost(tg.host)); r.host.hidden = tg.closed;
+  setText(r.host, shortHost(tg.host));
   r.flag.hidden = !(tg.closed || d.isNew); setText(r.flag, tg.closed ? s.closed : s.isNew);
   r.flag.classList.toggle('flag--closed', tg.closed);
   r.li.classList.toggle('is-closed', tg.closed);
   r.li.classList.toggle('is-pinned', isPinned(d.id));
   r.more.setAttribute('aria-label', L(d) + ' — ' + s.more);
-  var isTpl = !tg.closed && F.isTemplate(tg.url);
+  var isTpl = F.isTemplate(tg.url);
   r.tpl.hidden = !isTpl || !!(F.eng && F.eng.id === d.id);
   F.syncHrefs(r);
   if (d.variants) d.variants.forEach(function (v) {
@@ -417,7 +416,7 @@ F.render = function (opts) {
 function annotate(res) {
   var d = res.d, r = rows[d.id], lang = store.lang, v = res.vid ? F.vOf(d, res.vid) : null, acc = [], keys = [], hid = null, painted = 0, i;
   r.matchV = v;
-  var tg = target(d, v), descT = descOf(d, tg), hostT = tg.closed ? '' : tg.host, vtagOn = !!(v && d.variants.length > 1);
+  var tg = target(d, v), descT = descOf(d, tg), hostT = tg.host, vtagOn = !!(v && d.variants.length > 1);
   function put(k, node, text, rg) {
     var j = keys.indexOf(k);
     if (j === -1) { j = keys.push(k) - 1; acc[j] = { k: k, node: node, text: text, rg: [] }; }
@@ -544,7 +543,6 @@ function insetFor(rc) {
 var FULL = 'inset(0px 0px 0px 0px round 0px)';
 F.openTool = function (r, v, mode, fromEl) {
   var d = r.d, tg = target(d, v || r.matchV);
-  if (tg.closed) { F.toast(T().closedToast); return; }
   var dest = F.isTemplate(tg.url) ? F.fillTemplate(tg.url, F.eng && F.eng.id === d.id ? seekEl.value : '') : tg.url;
   if (mode !== 'here' && (mode === 'tab' || store.newTab)) { remember(d, tg.v); F.openHref(dest); F.renderTabs(); F.toast(T().newTabToast); return; }
   if (committing) return;
@@ -722,7 +720,7 @@ F.paintEmpty = function (q) {
 var shelfSig = '';
 function shelfCandidates() {
   var ids = [], seen = {};
-  function add(id) { var d = BY_ID[id]; if (!d || seen[id] || target(d).closed) return; seen[id] = 1; ids.push(id); }
+  function add(id) { var d = BY_ID[id]; if (!d || seen[id]) return; seen[id] = 1; ids.push(id); }
   store.pins.forEach(add);
   recentIds().sort(function (a, b) { return F.frecency(b) - F.frecency(a); }).forEach(add);
   return ids.slice(0, 6);
@@ -740,12 +738,13 @@ function renderShelf() {
   shelfTrack.textContent = '';
   ids.forEach(function (id) {
     var d = BY_ID[id], tg = target(d), cell = el('div', 'shelf__cell', shelfTrack); cell.setAttribute('role', 'listitem');
-    var b = el('a', 'card', cell); b.draggable = false; b.rel = 'noopener'; b.dataset.id = id; b.style.setProperty('--pigment', d.pig);
+    var sub = [tg.v ? L(tg.v) : '', tg.closed ? s.closed : ''].filter(Boolean).join(' · ');
+    var b = el('a', 'card' + (sub ? '' : ' card--solo') + (tg.closed ? ' is-closed' : ''), cell); b.draggable = false; b.rel = 'noopener'; b.dataset.id = id; b.style.setProperty('--pigment', d.pig);
     var ch = F.hrefOf(d); if (ch) b.setAttribute('href', ch);
     el('span', 'card__sw', b, F.seal(d)).setAttribute('aria-hidden', 'true');
     if (isPinned(id)) el('span', 'card__pin', b, svg('pinF')).setAttribute('aria-hidden', 'true');
     el('span', 'card__title', b).textContent = L(d);
-    var vl = el('span', 'card__v', b); if (tg.v) vl.textContent = L(tg.v); else vl.hidden = true;
+    var vl = el('span', 'card__v', b); vl.textContent = sub; vl.hidden = !sub;
     el('span', 'card__host', b).textContent = tg.host;
   });
 }

@@ -155,8 +155,9 @@ box.addEventListener('keydown', function (e) {
 });
 
 function toolMenu(r, v, at) {
-  var d = r.d, s = T(), cur = v || F.target(d, r.matchV).v, hostEl = null, closed = F.target(d, cur).closed;
+  var d = r.d, s = T(), cur = v || F.target(d, r.matchV).v, hostEl = null;
   function tg() { return F.target(d, cur); }
+  function hostText() { return (tg().closed ? s.closed + ' · ' : '') + tg().host; }
   function keep() {
     if (!cur) return;
     store.lastVariant[d.id] = cur.id; r.matchV = seekEl.value.trim() ? cur : null;
@@ -166,15 +167,15 @@ function toolMenu(r, v, at) {
   if (d.variants && d.variants.length > 1) items.push({
     name: s.versions, wide: true, cur: cur.id,
     picks: d.variants.map(function (x) { return { id: x.id, label: L(x) }; }),
-    set: function (id) { cur = F.vOf(d, id); keep(); F.setText(hostEl, tg().closed ? s.closed : tg().host); F.preconnect(tg().url); }
+    set: function (id) { cur = F.vOf(d, id); keep(); F.setText(hostEl, hostText()); F.preconnect(tg().url); }
   });
   items.push(
-    { label: s.open, icon: 'go', kbd: '↵', off: closed && !d.variants, run: function () { F.openTool(r, cur, null, at.target); } },
-    { label: s.newTab, icon: 'ext', kbd: '⌘↵', off: closed && !d.variants, run: function () { F.openTool(r, cur, 'tab'); } },
+    { label: s.open, icon: 'go', kbd: '↵', run: function () { F.openTool(r, cur, null, at.target); } },
+    { label: s.newTab, icon: 'ext', kbd: '⌘↵', run: function () { F.openTool(r, cur, 'tab'); } },
     { sep: true },
     { label: F.isPinned(d.id) ? s.unpin : s.pin, icon: 'pin', kbd: '⌥P', run: function () { F.togglePin(r); } },
     { label: s.copy, icon: 'copy', kbd: '⌥C', run: function () { F.copyText(tg().url); } },
-    { label: s.qr, icon: 'qr', off: closed, run: function () { keep(); F.openQR(r); } },
+    { label: s.qr, icon: 'qr', run: function () { keep(); F.openQR(r); } },
     { label: s.details, icon: 'doc', kbd: '⇧↵', run: function () { keep(); F.openSheet(r); } }
   );
   if (d.mine) items.push(
@@ -189,10 +190,10 @@ function toolMenu(r, v, at) {
       el('span', 'menu__seal', h, F.seal(d)).setAttribute('aria-hidden', 'true');
       t = el('span', 'menu__name', h);
       el('b', '', t).textContent = L(d);
-      hostEl = el('small', '', t); hostEl.textContent = tg().closed ? s.closed : tg().host;
+      hostEl = el('small', '', t); hostEl.textContent = hostText();
     }
   });
-  if (!closed) F.preconnect(tg().url);
+  F.preconnect(tg().url);
 }
 function pageMenu(x, y) {
   var s = T(), A = F.actions;
@@ -245,7 +246,7 @@ function release() { if (down) { down.classList.remove('is-down'); down = null; 
 document.addEventListener('pointerdown', function (e) {
   release();
   if (e.button !== 0 || e.ctrlKey || e.pointerType !== 'mouse' || !e.target.closest || e.target.closest('.chip, .more')) return;
-  down = e.target.closest('.row:not(.is-closed), .card');
+  down = e.target.closest('.row:not(.row--cmd), .row--cmd:not(.is-closed), .card');
   if (down) down.classList.add('is-down');
 }, { passive: true });
 addEventListener('pointerup', release, { passive: true });

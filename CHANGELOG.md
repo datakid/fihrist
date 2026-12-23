@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.1.1 — 2026-12-23
+
+### Fixed
+- Today shelf: the tool name and its version no longer overlap.
+
+### Changed
+- Closed tools open like any other tool, from cards, chips, the menu, the sheet and the keyboard. "Closed" is now only a label.
+- Closed tools appear in the Today shelf and are no longer dimmed.
+- The keyboard focus ring on tabs no longer cuts through the count or the line.
+
 ## 9.1 — 2026-12-23
 
 ### Added

@@ -175,7 +175,7 @@ function spark(d, parent) {
 function toolSheet(r) {
   var d = r.d, s = T(), tg = F.target(d, r.matchV);
   sheetRow = r;
-  head(L(d), tg.closed ? s.closed : tg.host, d.pig, tg.closed ? s.closed : (d.isNew ? s.isNew : ''), d);
+  head(L(d), tg.host, d.pig, tg.closed ? s.closed : (d.isNew ? s.isNew : ''), d);
   flagEl.classList.toggle('flag--closed', tg.closed);
   var desc = el('p', 'sheet__desc', sheetBody); desc.textContent = F.descOf(d, tg);
   if (d.variants) {
@@ -217,7 +217,7 @@ function toolSheet(r) {
   }
   tile(tiles, s.deep, 'link', function () { F.closeSheet(); F.copyText(location.href.split('#')[0].split('?')[0] + '#' + d.id); });
   if (navigator.share) tile(tiles, s.share, 'share', function () { F.closeSheet(); navigator.share({ title: L(d), url: F.target(d, r.matchV).url }).catch(function () {}); });
-  if (F.qr) tile(tiles, s.qr, 'qr', function () { qrView(r); }).disabled = tg.closed;
+  if (F.qr) tile(tiles, s.qr, 'qr', function () { qrView(r); });
   tiles.dataset.n = String(tiles.children.length); tiles.dataset.r = String(tiles.children.length % 3); tiles.dataset.o = String(tiles.children.length % 2);
   var v = store.visits[d.id], st = el('div', 'stat', sheetBody);
   if (v) {
@@ -250,7 +250,7 @@ function qrView(r) {
 F.openSheet = function (r) {
   if (!sheetEl.open) sheetReturn = document.activeElement;
   var first = toolSheet(r);
-  show(F.target(r.d, r.matchV).closed ? null : first);
+  show(first);
 };
 
 F.openQR = function (r) { F.openSheet(r); if (F.qr) qrView(r); };

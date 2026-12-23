@@ -6,8 +6,8 @@
 .row,.card{transition:background-color var(--d-2),box-shadow var(--d-2),transform var(--d-4) var(--spring)}
 .row .row-link,:root[data-density="compact"] .row .row-link{transition:none}
 .row .row-link:active{transform:none}
-:root[data-view="cards"] .row:not(.row--cmd):not(.is-closed){background:color-mix(in srgb,var(--surface-2) 86%,var(--canvas));box-shadow:var(--edge)}
-:root[data-view="cards"] .row.is-active:not(.row--cmd):not(.is-closed){background:var(--surface-2)}
+:root[data-view="cards"] .row:not(.row--cmd){background:color-mix(in srgb,var(--surface-2) 86%,var(--canvas));box-shadow:var(--edge)}
+:root[data-view="cards"] .row.is-active:not(.row--cmd){background:var(--surface-2)}
 .card{background:color-mix(in srgb,var(--surface-2) 86%,var(--canvas));box-shadow:var(--edge)}
 .row.is-down,.card.is-down,.card:active{transform:scale(.982);transition-duration:var(--d-2),var(--d-2),70ms;transition-timing-function:ease-out}
 :root[data-view="list"] .row.is-down{transform:scale(.995)}
@@ -18,7 +18,7 @@
 .is-active .ly:nth-last-child(2),.is-target .ly:nth-last-child(2){transform:translateY(-1.6px)}
 .is-active .ly:nth-last-child(3),.is-target .ly:nth-last-child(3){transform:translateY(-.6px)}
 @media (hover:hover){
-  :root[data-view="cards"] .row:not(.row--cmd):not(.is-closed):hover{background:var(--surface-2);box-shadow:var(--lift)}
+  :root[data-view="cards"] .row:not(.row--cmd):hover{background:var(--surface-2);box-shadow:var(--lift)}
   .card:hover{background:var(--surface-2);box-shadow:var(--lift)}
   .row:hover .ly:last-child,.card:hover .ly:last-child{transform:translateY(-3px)}
   .row:hover .ly:nth-last-child(2),.card:hover .ly:nth-last-child(2){transform:translateY(-1.6px)}

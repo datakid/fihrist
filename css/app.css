@@ -234,13 +234,12 @@ a.row-link{color:inherit;text-decoration:none;-webkit-user-drag:none}
 .flag::before,.vtag::before,.sheet__flag.flag--closed::before{content:'';position:absolute;inset-inline-start:var(--ind-x,var(--pill-px-xs));top:50%;inline-size:var(--ind);block-size:var(--ind);margin-block-start:calc(var(--ind)/-2);background:currentColor;transform:rotate(45deg)}
 .pinmark{display:none;inline-size:12px;block-size:12px;color:var(--seal);align-self:center}
 .vtag{--ind-x:var(--pill-px-sm);position:relative;flex:none;align-self:center;display:inline-flex;align-items:center;block-size:var(--pill-sm);padding-inline:calc(var(--pill-px-sm) + var(--ind) + var(--ind-gap));padding-block:max(0px,calc(var(--n-sm)*2)) max(0px,calc(var(--n-sm)*-2));font-family:var(--f-ui);font-size:var(--label-sm);font-weight:450;line-height:1;color:var(--pigment);border-radius:var(--r-pill);background:color-mix(in srgb,var(--pigment) 9%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pigment) 24%,transparent);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.row.is-closed .vtag{opacity:.7}
 .row.is-pinned .pinmark{display:block}
 .meta{display:flex;align-items:first baseline;gap:.8rem;margin-block-start:var(--sp-title-meta);min-width:0}
 .meta::after{content:'';order:1;flex:1 1 1.5rem;min-inline-size:1.5rem;block-size:2px;background:radial-gradient(circle at 1px 1px,var(--lead,color-mix(in srgb,var(--faint) 55%,transparent)) .8px,transparent 1.1px) 0 0/8px 2px repeat-x}
 .row.is-active .meta{--lead:var(--pigment)}
 @media (hover:hover){.row-link:hover .meta{--lead:var(--pigment)}}
-.row.is-closed .meta::after,.row--cmd .meta::after{display:none}
+.row--cmd .meta::after{display:none}
 .desc{flex:0 1 auto;min-width:0;font-size:.82rem;color:var(--muted);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:pretty}
 .host{order:2;flex:none;max-width:34%;font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;font-size:.66rem;letter-spacing:.01em;color:var(--host-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .why{flex:none;max-width:48%;font-family:var(--f-mono);unicode-bidi:isolate;font-size:.66rem;letter-spacing:.01em;color:var(--muted);opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity var(--d-2)}
@@ -260,13 +259,9 @@ a.row-link{color:inherit;text-decoration:none;-webkit-user-drag:none}
 .more svg{inline-size:18px;block-size:18px}
 .more:hover{opacity:1;background:color-mix(in srgb,var(--pigment) 10%,transparent);color:var(--ink)}
 @media (hover:hover){.more{opacity:0}.row-link:hover .more,.row.is-active .more,.more:focus-visible{opacity:.8}}
-.row.is-closed .row-link{cursor:not-allowed}
-.row.is-closed .title{color:color-mix(in srgb,var(--ink) 48%,var(--canvas))}
-.row.is-closed .desc,.row.is-closed .folio{opacity:.55}
-.row.is-closed .mark{opacity:.62}
-.row.is-closed .sl{--sl-bg:color-mix(in srgb,var(--pigment) 14%,var(--surface));--sl-ln:var(--pigment)}
-.row.is-closed .sl__dot{fill:var(--seal)}
-.row.is-closed .chips{opacity:.6}
+.row--cmd.is-closed .row-link{cursor:not-allowed}
+.row--cmd.is-closed .title{color:var(--muted)}
+.row--cmd.is-closed .desc,.row--cmd.is-closed .mark{opacity:.6}
 .flag--closed{color:var(--seal);background:color-mix(in srgb,var(--seal) 8%,transparent);border-color:color-mix(in srgb,var(--seal) 30%,transparent)}
 .caret{position:absolute;top:0;inset-inline-start:calc(var(--hpad)*-1 + 3px);width:3px;height:100px;transform-origin:50% 0;opacity:0;z-index:2;pointer-events:none;will-change:transform;transition:opacity var(--d-2)}
 .caret::before{content:'';position:absolute;inset-block:22%;inset-inline:0;border-radius:2px;background:var(--caret,var(--seal))}

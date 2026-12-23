@@ -3,7 +3,7 @@
 A bilingual (Arabic / English) keyboard-first index of pharmacy and insurance tools. Opens from `file://` with no server; when it is served over http(s) it installs as an app, works offline and updates itself from `fihrist.json`.
 
 ## Status of this copy
-Copy of the default branch of github.com/datakid/fihrist with the v9.1 feel pass on top. The entry page is `index.html`. Not deployed, and not pushed to GitHub.
+Copy of the default branch of github.com/datakid/fihrist with the 9.1.1 fixes on top (see `CHANGELOG.md`). The entry page is `index.html`. Not deployed, and not pushed to GitHub. This copy holds the app files only: `tools/`, `qa/` and `package.json` stay in the GitHub repo, so merge these changes there before running the build.
 
 **One identity, not two themes.** The layered paper artwork is the handmade element, so v9.1 pushes it further instead of adding a second skin. Light, dark and auto stay.
 
@@ -119,7 +119,7 @@ Rule for aliases: a word that points at ONE version goes in that variant's `alia
 - **Motion:** only `transform` and `opacity` animate, except one small sliding indicator that also animates its width. Rows move with FLIP; the caret is one element whose position is cached, not measured on every move; the open transition is a clip-path reveal so text never stretches.
 - **Rows:** keyed and reused between keystrokes, with `content-visibility: auto`. Hover no longer moves the selection; a mouse move after a key press only dims the caret.
 - **Surfaces:** the Today shelf, tiles in the tool sheet, cards in settings and a progress hairline on toasts. The sheet scrim is a plain layer inside the dialog, not `::backdrop`, so a drag can fade it in every browser.
-- **Closed tools:** a small "Closed" pill next to the title and a dimmed title.
+- **Closed tools:** a small "Closed" pill next to the title. It is only a label: the tool still opens, copies and shows its QR code. Search ranks it a little lower.
 - **Speed:** fonts are served from the app and only the current language is preloaded, the update check runs when idle, and preferences are written when the browser is idle and always before a tool opens.
 
 ## URIs
