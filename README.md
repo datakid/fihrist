@@ -1,14 +1,16 @@
-# فهرست — Fihrist v9.0
+# فهرست — Fihrist v9.1
 
 A bilingual (Arabic / English) keyboard-first index of pharmacy and insurance tools. Opens from `file://` with no server; when it is served over http(s) it installs as an app, works offline and updates itself from `fihrist.json`.
 
 ## Status of this copy
-Copy of the default branch of github.com/datakid/fihrist with the v9 visual layer. The entry page is `index.html`. Not deployed, and not pushed to GitHub.
+Copy of the default branch of github.com/datakid/fihrist with the v9.1 feel pass on top. The entry page is `index.html`. Not deployed, and not pushed to GitHub.
+
+**One identity, not two themes.** The layered paper artwork is the handmade element, so v9.1 pushes it further instead of adding a second skin. Light, dark and auto stay.
 
 An earlier export of this working copy lost every file that was unchanged from the GitHub baseline (`js/data.js`, `js/glyphs.js`, `js/motion.js`, `js/qr.js`, `js/xlsx.js`, `js/mine-core.js`, `js/mine-ui.js`, `fonts/`, `icons/`, `manifest.webmanifest`, `favicon.svg`, `fihrist.json`, `fihrist.schema.json`, `templates/`, `package.json`, and most of `tools/`), so `index.html` 404'd on four scripts and the app never left `is-booting`. This copy restores those files from the GitHub `main` baseline; the v9-modified files are untouched.
 
 Still to do before release:
-- [x] Run `node tools/build.js` to stamp `sw.js`. Then run `node tools/build.js --check`. Both done: `lint ok (37 files)`, `ok 28/28`, `ok 132/132`, `ok 22/22`, `in sync (revision 18, 45 tools, fihrist-shell-231c231d96)`. (Regenerate the tool fixtures first with `node tools/fixtures/make-big.js`; they are not committed.)
+- [ ] Run `node tools/build.js` to stamp `sw.js` (v9.1 carries a hand-written placeholder version), then `node tools/build.js --check`. Neither has been run on v9.1. Regenerate the tool fixtures first with `node tools/fixtures/make-big.js`; they are not committed.
 - [ ] Take new `qa/` baselines. The stored pixel measurements describe the old layout.
 
 ## Files
@@ -47,6 +49,8 @@ Still to do before release:
 | `css/tokens.css` | Colour, spacing, radius, motion and type tokens |
 | `css/app.css` | Base component styles |
 | `css/stage.css` | The v9 layout and look, loaded after `app.css`: header, section lines, card grid, list, settings drawer |
+| `css/feel.css` | The v9.1 layer, loaded last: paper lift and press, context menu, settings previews and folds |
+| `js/menu.js` | Context menu for tools and for the page, and the mouse press state |
 | `js/spine.js` | The section lines: match counts, match fill and the small hover flex. Runs only while a line is moving |
 | `fihrist.schema.json` | JSON Schema for `fihrist.json`: completion, bilingual hovers (with colour tables), snippets and plain-language errors in VS Code and any editor that supports JSON Schema |
 
@@ -91,8 +95,9 @@ Rule for aliases: a word that points at ONE version goes in that variant's `alia
 - **Hotkeys:** `g` then a tool's `kbd` key opens it (with the search box empty and not focused).
 - Tabs: All, Pinned, **Recent**, then each group, with a sliding indicator. `⌥1–9` jumps to a tab; arrow keys move between focused tabs; Esc goes back to All. `?tab=pinned` or `?tab=recent` start on that tab.
 - Pins with **Undo**. Reorder pins with `⌥↑/↓` in the Pinned tab; rows slide to their new place.
+- **Context menu (9.1):** right-click a tool, or press its ⋯ button, for version, open, new tab, pin, copy, QR and details. Right-click empty space for theme, view, density, add link, shortcuts and settings. `Shift` + right-click gives the browser menu; `Shift+F10` opens the menu for the selected tool. Touch keeps the long-press sheet.
 - Tool sheet: versions with a sliding thumb, open, new tab, pin, copy link, **Fihrist deep link** (`#tool-id`), share, **QR code** for the tool's link, and **usage stats** (times opened, last used, a 14-day chart). It is a real dialog: Esc, backdrop click, focus return, and on phones a drag-to-dismiss with a spring flick.
-- Settings sheet in cards: appearance (theme, density, motion), behaviour (default open in same or new tab, Today shelf), data, and preferences.
+- Settings panel: picture previews for theme, view and density, then behaviour; My links, Data and Preferences fold away. The page stays undimmed, so changes show as you make them.
 - Shortcuts panel (`?`). Arrow navigation wraps around. Number keys jump to a row by its number (when the search box is not focused).
 - Preferences sync live across open tabs (`storage` event). Old v2, v3 and v4 preferences migrate automatically and the old keys are left in place.
 - Installable app with offline support. Offline/online toasts. Print styles. Reduced-motion (system setting or in-app) and forced-colors support.
@@ -101,7 +106,7 @@ Rule for aliases: a word that points at ONE version goes in that variant's `alia
 - **Section lines:** one row under the search bar. Line length follows the number of tools; during a search each line fills with its share of matches and empty sections fade.
 - **Settings:** a side drawer on wide screens and a bottom sheet on phones. The v8 word instrument and its sound were removed.
 - **Colour:** cool grey canvas, near-black ink, eight muted pigments and one madder accent for the letter dots and the selected tool.
-- **Motion:** `--glide` and `--spring` are sampled spring curves, mirrored as `M.GLIDE` and `M.SPRING` in `js/motion.js`.
+- **Motion:** `--glide` and `--spring` are sampled spring curves, mirrored as `M.GLIDE` and `M.SPRING` in `js/motion.js`. Sliding highlights animate `transform` only. Opening a tool starts navigation on the next frame, and the colour reveal plays while the page loads.
 - **Layout:** one sticky header (name, search, controls, section lines) and a card grid that adds columns with width. Off-screen cards skip layout and paint through `content-visibility`.
 - **Selection:** `.caret` is one soft halo in the tool colour that slides between cards.
 - The notes below come from v5.6. Where they mention leaders, a ruled margin, rubric bands or glass blur, `css/stage.css` replaces them.

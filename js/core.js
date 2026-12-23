@@ -1,8 +1,8 @@
 (function () {
 'use strict';
 var F = window.F = {};
-F.VERSION = '9.0';
-F.NEWS_ID = '9.0';
+F.VERSION = '9.1';
+F.NEWS_ID = '9.1';
 var KEY = 'fihrist:v5', DKEY = 'fihrist:data:v5', LEGACY_KEYS = ['fihrist:v4', 'fihrist:v3', 'fihrist:v2'], LEGACY_DKEY = 'fihrist:data:v4';
 var PIGMENTS = ['indigo', 'verdigris', 'madder', 'orpiment', 'lapis', 'malachite', 'tyrian', 'bone'];
 var ICONS_OK = { layers: 1, calc: 1, flask: 1, printer: 1, star: 1, box: 1, pill: 1, chart: 1, doc: 1 };
@@ -1269,6 +1269,8 @@ F.ICON = {
   chart: '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
   doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  chev: '<path d="m7 10 5 5 5-5"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   dens1: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   dens2: '<path d="M4 5h16M4 9.5h16M4 14h16M4 18.5h16"/>',

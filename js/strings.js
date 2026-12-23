@@ -7,7 +7,7 @@ window.F.STR = {
     theme: { system: 'تلقائي', light: 'فاتح', dark: 'داكن' }, lang: 'EN', langAria: 'Switch to English',
     open: 'فتح', newTab: 'تبويب جديد', copy: 'نسخ الرابط', share: 'مشاركة', pin: 'تثبيت', unpin: 'إلغاء التثبيت', deep: 'رابط مباشر للفهرست',
     versions: 'النسخة', pinned: 'تم التثبيت', unpinned: 'أُلغي التثبيت', undo: 'تراجع', closedToast: 'هذه الأداة مغلقة حاليًا', newTabToast: 'فُتحت في تبويب جديد',
-    more: 'إجراءات', clear: 'مسح البحث', of: 'من', tools: 'أداة', opened: 'فُتحت', times: 'مرة', lastUsed: 'آخر استخدام', never: 'لم تُفتح بعد',
+    details: 'التفاصيل', more: 'إجراءات', clear: 'مسح البحث', of: 'من', tools: 'أداة', opened: 'فُتحت', times: 'مرة', lastUsed: 'آخر استخدام', never: 'لم تُفتح بعد',
     settings: 'الإعدادات', keys: 'الاختصارات', appearance: 'المظهر', density: 'الكثافة', cozy: 'مريح', compact: 'مضغوط', view: 'طريقة العرض', viewCards: 'بطاقات', viewList: 'قائمة',
     openIn: 'فتح الأدوات في', sameTab: 'نفس التبويب', otherTab: 'تبويب جديد',
     data: 'البيانات', source: { seed: 'مدمجة', remote: 'fihrist.json', file: 'ملف مستورد', cache: 'محفوظة' }, revision: 'المراجعة',
@@ -17,17 +17,17 @@ window.F.STR = {
     fetchFail: 'تعذّر جلب fihrist.json', badFile: 'ملف غير صالح', notSaved: 'تعذّر الحفظ — ستُفقد البيانات عند إعادة التحميل', imported: 'تم استيراد البيانات', reset: 'تمت العودة للبيانات المدمجة',
     prefsSaved: 'تم حفظ النسخة الاحتياطية', prefsLoaded: 'تمت استعادة التفضيلات', historyCleared: 'تم مسح السجل', dropHere: 'أفلت ملف fihrist.json هنا',
     newData: 'تحديث متاح', apply: 'تطبيق', offline: 'غير متصل', online: 'عاد الاتصال',
-    k: [['/', '⌘K', 'بحث'], ['↑', '↓', 'تنقّل'], ['←', '→', 'التنقّل بين البطاقات'], ['⌥', '← →', 'تبديل النسخة'], ['↵', '', 'فتح'], ['⌘', '↵', 'تبويب جديد'], ['⇧', '↵', 'الإجراءات'],
+    k: [['/', '⌘K', 'بحث'], ['↑', '↓', 'تنقّل'], ['←', '→', 'التنقّل بين البطاقات'], ['⌥', '← →', 'تبديل النسخة'], ['↵', '', 'فتح'], ['⌘', '↵', 'تبويب جديد'], ['⇧', '↵', 'التفاصيل'], ['⇧', 'F10', 'قائمة الأداة'],
       ['⌥', 'P', 'تثبيت'], ['⌥', 'C', 'نسخ الرابط'], ['1–9', '', 'قفز بالرقم (خارج خانة البحث)'], ['⌥', '1–9', 'تبويب حسب الترتيب'], ['?', '', 'الاختصارات'], ['Tab', '', 'البحث داخل قالب رابط'], ['@', '', 'بحث بالموقع'], ['#', '', 'حصر في مجموعة'], ['>', '', 'أوامر'], ['Esc', '', 'مسح / إغلاق'],
       ['>', '', 'الأوامر'], ['g', 'حرف', 'فتح الأداة بالاختصار'], ['⌥', 'S', 'إظهار أو إخفاء «اليوم»'], ['⌥', 'V', 'بطاقات أو قائمة'], ['⌥', 'T', 'تبديل المظهر'], ['⌥', 'L', 'تبديل اللغة']],
     shelfTitle: 'اليوم', shelfHide: 'إخفاء', shelfHidden: 'تم إخفاء «اليوم»', shelfShow: 'إظهار «اليوم»',
     behaviour: 'السلوك', prefs: 'التفضيلات', motion: 'الحركة', motionAuto: 'تلقائي', motionReduced: 'مخففة',
     commands: 'الأوامر', cmdHint: 'اكتب ‎>‎ للأوامر', cmdDone: 'تم',
     qr: 'رمز QR', back: 'رجوع', scopeAll: 'كل الأقسام', swNew: 'نسخة جديدة من فهرست', reload: 'إعادة التحميل',
-    whatsNewTitle: 'الجديد في الإصدار ٩', whatsNewToast: 'فهرست ٩ · أهدأ وأخف', see: 'عرض', last14: 'آخر ١٤ يومًا',
+    whatsNewTitle: 'الجديد في الإصدار ٩٫١', whatsNewToast: 'فهرست ٩٫١ · أسرع وأنعم', see: 'عرض', last14: 'آخر ١٤ يومًا',
     gHint: 'g… اضغط حرف الأداة', current: 'الحالي', on: 'مفعّل', off: 'متوقف', langName: { ar: 'العربية', en: 'الإنجليزية' },
     qrScan: 'امسح الرمز لفتح الرابط على هاتفك', qrLong: 'الرابط أطول من أن يُرمَّز', guess: 'أقرب تطابق للوصف', mine: 'روابطي', mineAdd: 'إضافة رابط', mineImport: 'استيراد ملف', mineTplX: 'قالب Excel', mineTplC: 'قالب CSV', mineExX: 'تصدير Excel', mineExC: 'تصدير CSV', mineExJ: 'تصدير JSON', mineClear: 'حذف كل روابطي', mineEdit: 'تعديل', mineDel: 'حذف', openLink: 'فتح هذا الرابط', addLink: 'إضافة إلى روابطي',
-    whatsNew: ['الأقسام صارت صفًا واحدًا من الخطوط، وطول الخط بقدر أدوات القسم', 'عند البحث يمتلئ خط كل قسم بقدر نتائجه', 'الإعدادات في لوحة جانبية هادئة', 'تحديد ناعم بلون الأداة بدل الإطار الأسود', 'بياناتك وروابطك واختصاراتك كما هي'],
+    whatsNew: ['الزر الأيمن يفتح قائمة سريعة عند المؤشر، على الأداة أو على الصفحة', 'اضغط ⇧ مع الزر الأيمن لقائمة المتصفح', 'الأداة تبدأ بالفتح فورًا دون انتظار الحركة', 'الإعدادات بمعاينات مصغّرة، والتغيير يظهر أمامك مباشرة', 'الأيقونات طبقات ورق ترتفع عند المرور وتنضغط عند النقر', 'بياناتك وروابطك واختصاراتك كما هي'],
     cmd: {
       'theme.system': 'المظهر: تلقائي', 'theme.light': 'المظهر: فاتح', 'theme.dark': 'المظهر: داكن', 'lang.toggle': 'اللغة: تبديل',
       'density.cozy': 'الكثافة: مريح', 'density.compact': 'الكثافة: مضغوط', 'open.same': 'الفتح: نفس التبويب', 'open.new': 'الفتح: تبويب جديد',
@@ -35,7 +35,7 @@ window.F.STR = {
       'data.check': 'البيانات: البحث عن تحديث', 'data.import': 'البيانات: استيراد ملف', 'data.export': 'البيانات: تصدير', 'data.revert': 'البيانات: العودة للمدمجة',
       'mine.add': 'روابطي: إضافة رابط', 'mine.import': 'روابطي: استيراد ملف', 'mine.template': 'روابطي: تنزيل القالب', 'mine.export': 'روابطي: تصدير',
       'prefs.export': 'التفضيلات: نسخ احتياطي', 'prefs.import': 'التفضيلات: استعادة', 'history.clear': 'السجل: مسح', 'view.cards': 'العرض: بطاقات', 'view.list': 'العرض: قائمة',
-      'keys.show': 'عرض الاختصارات', 'whatsnew.show': 'الجديد في الإصدار ٨'
+      'keys.show': 'عرض الاختصارات', 'whatsnew.show': 'الجديد في هذا الإصدار'
     }
   },
   en: {
@@ -46,7 +46,7 @@ window.F.STR = {
     theme: { system: 'Auto', light: 'Light', dark: 'Dark' }, lang: 'ع', langAria: 'التبديل إلى العربية',
     open: 'Open', newTab: 'New tab', copy: 'Copy link', share: 'Share', pin: 'Pin', unpin: 'Unpin', deep: 'Fihrist deep link',
     versions: 'Version', pinned: 'Pinned', unpinned: 'Unpinned', undo: 'Undo', closedToast: 'This tool is closed for now', newTabToast: 'Opened in a new tab',
-    more: 'Actions', clear: 'Clear search', of: 'of', tools: 'tools', opened: 'Opened', times: '×', lastUsed: 'Last used', never: 'Not opened yet',
+    details: 'Details', more: 'Actions', clear: 'Clear search', of: 'of', tools: 'tools', opened: 'Opened', times: '×', lastUsed: 'Last used', never: 'Not opened yet',
     settings: 'Settings', keys: 'Shortcuts', appearance: 'Appearance', density: 'Density', cozy: 'Cozy', compact: 'Compact', view: 'View', viewCards: 'Cards', viewList: 'List',
     openIn: 'Open tools in', sameTab: 'Same tab', otherTab: 'New tab',
     data: 'Data', source: { seed: 'Built-in', remote: 'fihrist.json', file: 'Imported file', cache: 'Cached' }, revision: 'Revision',
@@ -56,17 +56,17 @@ window.F.STR = {
     fetchFail: 'Could not fetch fihrist.json', badFile: 'Invalid file', notSaved: "Couldn't save — data will be lost on reload", imported: 'Data imported', reset: 'Reverted to built-in data',
     prefsSaved: 'Backup saved', prefsLoaded: 'Preferences restored', historyCleared: 'History cleared', dropHere: 'Drop fihrist.json here',
     newData: 'Update available', apply: 'Apply', offline: 'Offline', online: 'Back online',
-    k: [['/', '⌘K', 'Search'], ['↑', '↓', 'Browse'], ['←', '→', 'Move across cards'], ['⌥', '← →', 'Switch version'], ['↵', '', 'Open'], ['⌘', '↵', 'New tab'], ['⇧', '↵', 'Actions'],
+    k: [['/', '⌘K', 'Search'], ['↑', '↓', 'Browse'], ['←', '→', 'Move across cards'], ['⌥', '← →', 'Switch version'], ['↵', '', 'Open'], ['⌘', '↵', 'New tab'], ['⇧', '↵', 'Details'], ['⇧', 'F10', 'Tool menu'],
       ['⌥', 'P', 'Pin'], ['⌥', 'C', 'Copy link'], ['1–9', '', 'Jump by folio (outside the search box)'], ['⌥', '1–9', 'Tab by position'], ['?', '', 'Shortcuts'], ['Tab', '', 'Search inside a link template'], ['@', '', 'Search by host'], ['#', '', 'Limit to a group'], ['>', '', 'Commands'], ['Esc', '', 'Clear / close'],
       ['>', '', 'Commands'], ['g', 'key', 'Open tool by hotkey'], ['⌥', 'S', 'Show or hide Today'], ['⌥', 'V', 'Cards or list'], ['⌥', 'T', 'Cycle theme'], ['⌥', 'L', 'Toggle language']],
     shelfTitle: 'Today', shelfHide: 'Hide', shelfHidden: 'Today shelf hidden', shelfShow: 'Show Today shelf',
     behaviour: 'Behaviour', prefs: 'Preferences', motion: 'Motion', motionAuto: 'Auto', motionReduced: 'Reduced',
     commands: 'Commands', cmdHint: 'Type > for commands', cmdDone: 'Done',
     qr: 'QR code', back: 'Back', scopeAll: 'All sections', swNew: 'New version of Fihrist', reload: 'Reload',
-    whatsNewTitle: "What's new in v9", whatsNewToast: 'Fihrist 9 · quieter and lighter', see: 'See', last14: 'Last 14 days',
+    whatsNewTitle: "What's new in v9.1", whatsNewToast: 'Fihrist 9.1 · faster and smoother', see: 'See', last14: 'Last 14 days',
     gHint: 'g… press a tool key', current: 'Current', on: 'On', off: 'Off', langName: { ar: 'Arabic', en: 'English' },
     qrScan: 'Scan to open this link on your phone', qrLong: 'This link is too long for a QR code', guess: 'Best match for your description', mine: 'My links', mineAdd: 'Add link', mineImport: 'Import file', mineTplX: 'Excel template', mineTplC: 'CSV template', mineExX: 'Export Excel', mineExC: 'Export CSV', mineExJ: 'Export JSON', mineClear: 'Remove all my links', mineEdit: 'Edit', mineDel: 'Delete', openLink: 'Open this link', addLink: 'Add to My links',
-    whatsNew: ['Sections are one row of lines, and a longer line means more tools', 'As you search, each line fills with its share of matches', 'Settings open in a quiet side panel', 'Selection is a soft tint of the tool colour, not a black frame', 'Your data, links and shortcuts are unchanged'],
+    whatsNew: ['Right-click opens a quick menu at the pointer, on a tool or on the page', 'Hold Shift and right-click for the browser menu', 'Tools start loading at once instead of waiting for the animation', 'Settings show small previews, and changes appear on the page as you make them', 'Icons are layers of paper that lift on hover and flatten on press', 'Your data, links and shortcuts are unchanged'],
     cmd: {
       'theme.system': 'Theme: Auto', 'theme.light': 'Theme: Light', 'theme.dark': 'Theme: Dark', 'lang.toggle': 'Language: Switch',
       'density.cozy': 'Density: Cozy', 'density.compact': 'Density: Compact', 'open.same': 'Open in: Same tab', 'open.new': 'Open in: New tab',
@@ -74,7 +74,7 @@ window.F.STR = {
       'data.check': 'Data: Check for update', 'data.import': 'Data: Import file', 'data.export': 'Data: Export', 'data.revert': 'Data: Revert to built-in',
       'mine.add': 'My links: Add a link', 'mine.import': 'My links: Import a file', 'mine.template': 'My links: Download the template', 'mine.export': 'My links: Export',
       'prefs.export': 'Preferences: Back up', 'prefs.import': 'Preferences: Restore', 'history.clear': 'History: Clear', 'view.cards': 'View: Cards', 'view.list': 'View: List',
-      'keys.show': 'Show shortcuts', 'whatsnew.show': "What's new in v8"
+      'keys.show': 'Show shortcuts', 'whatsnew.show': "What's new"
     }
   }
 };

@@ -67,7 +67,7 @@ M.flip = function (nodes, mutateFn, opts) {
   if (!first.size) {
     var cap = opts.cap || 10, stag = opts.stagger || 0, run = [], j;
     for (j = 0; j < next.length && j < 14; j++) {
-      run.push(next[j].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: stag ? Math.min(j, cap) * stag : 0, easing: 'ease-out', fill: 'backwards' }).finished.catch(function () {}));
+      run.push(next[j].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: stag ? Math.min(j, cap) * stag : 0, easing: 'ease-out', fill: 'backwards' }).finished.catch(function () {}));
     }
     return Promise.all(run);
   }
@@ -89,11 +89,11 @@ M.flip = function (nodes, mutateFn, opts) {
         if (first.has(node)) {
           dx = ft.x - lt.x; dy = ft.y - lt.y;
           if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
-          anim = node.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: opts.duration || 640, easing: GLIDE });
+          anim = node.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: opts.duration || 320, easing: GLIDE });
         } else {
           del = opts.stagger ? Math.min(fresh, opts.cap || 10) * opts.stagger : 0;
           fresh++;
-          anim = node.animate([{ opacity: 0, transform: 'translateY(14px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: del, easing: GLIDE, fill: 'backwards' });
+          anim = node.animate([{ opacity: 0, transform: 'translateY(6px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 220, delay: del, easing: GLIDE, fill: 'backwards' });
         }
         h.anim = anim; plays.push(anim.finished.catch(function () {})); k++;
         (function (a, hh) { a.onfinish = function () { if (hh.anim === a) hh.anim = null; }; })(anim, h);
@@ -105,8 +105,8 @@ M.flip = function (nodes, mutateFn, opts) {
 
 function liveRect(ind) {
   var cs = getComputedStyle(ind), m;
-  try { m = new DOMMatrixReadOnly(cs.transform === 'none' ? '' : cs.transform); } catch (e) { m = { m41: 0, m42: 0 }; }
-  return { x: m.m41, y: m.m42, w: parseFloat(cs.width) || 0, h: parseFloat(cs.height) || 0 };
+  try { m = new DOMMatrixReadOnly(cs.transform === 'none' ? '' : cs.transform); } catch (e) { m = { m11: 1, m22: 1, m41: 0, m42: 0 }; }
+  return { x: m.m41, y: m.m42, w: (parseFloat(cs.width) || 0) * m.m11, h: (parseFloat(cs.height) || 0) * m.m22 };
 }
 function near(a, b) {
   return Math.abs(a.x - b.x) < .5 && Math.abs(a.y - b.y) < .5 && Math.abs(a.w - b.w) < .5 && Math.abs(a.h - b.h) < .5;
@@ -128,6 +128,7 @@ function slideWrite(ind, xy, now) {
     ind.style.opacity = '0'; ind._at = null;
     return;
   }
+  if (now && ind._slide && ind._at && near(to, ind._at)) return;
   from = ind._slide ? liveRect(ind) : ind._at;
   var t = 'translate(' + to.x + 'px,' + to.y + 'px)';
   var tween = from && M.ok() && !now && ind.style.opacity !== '0' && !near(from, to);
@@ -135,9 +136,9 @@ function slideWrite(ind, xy, now) {
   ind.style.transform = t; ind.style.width = to.w + 'px'; if (xy) ind.style.height = to.h + 'px';
   ind.style.opacity = '1';
   if (tween) {
-    var f0 = { transform: 'translate(' + from.x + 'px,' + from.y + 'px)', width: from.w + 'px' }, f1 = { transform: t, width: to.w + 'px' };
-    if (xy) { f0.height = from.h + 'px'; f1.height = to.h + 'px'; }
-    var dur = Math.round(Math.min(620, 380 + Math.hypot(to.x - from.x, to.y - from.y) * .4));
+    var sy = xy && to.h ? from.h / to.h : 1;
+    var f0 = { transform: 'translate(' + from.x + 'px,' + from.y + 'px) scale(' + from.w / to.w + ',' + sy + ')' }, f1 = { transform: t + ' scale(1,1)' };
+    var dur = Math.round(Math.min(300, 190 + Math.hypot(to.x - from.x, to.y - from.y) * .16));
     var anim = ind.animate([f0, f1], { duration: dur, easing: GLIDE });
     ind._slide = anim;
     ind.classList.add('is-moving');

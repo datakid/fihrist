@@ -388,7 +388,7 @@ F.render = function (opts) {
   var key = nodes.map(function (n) { return n.dataset.id || ('g:' + n.dataset.g); }).join(',') + (cmd ? '#c' : '');
   if (key !== lastKey) {
     var mutate = function () { reconcile(nodes); };
-    if (snap) M.flip(snap.nodes, mutate, { holder: holder, list: listEl, next: nodes, snap: snap.map, stagger: opts.animate ? 12 : 0, cap: 10 });
+    if (snap) M.flip(snap.nodes, mutate, { holder: holder, list: listEl, next: nodes, snap: snap.map, stagger: 0, cap: 10 });
     else mutate();
     lastKey = key;
   }
@@ -476,8 +476,11 @@ function caretTo(r, instant) {
 F.recaret = function () { if (active) caretTo(active, true); };
 if ('ResizeObserver' in window) new ResizeObserver(function () { F.recaret(); }).observe(listEl);
 
+var steppedAt = 0;
 function setActive(r, opts) {
   opts = opts || {};
+  var at = performance.now(), quick = at - steppedAt < 170;
+  if (!opts.noScroll) steppedAt = at;
   if (active && active !== r) { active.li.classList.remove('is-active'); active.link.setAttribute('aria-selected', 'false'); }
   active = r || null;
   if (F.spine) F.spine.mark(active);
@@ -485,7 +488,7 @@ function setActive(r, opts) {
   active.li.classList.add('is-active'); active.link.setAttribute('aria-selected', 'true');
   seekEl.setAttribute('aria-activedescendant', active.link.id);
   caretTo(active, opts.instant);
-  if (!opts.noScroll) active.link.scrollIntoView({ block: 'nearest', behavior: M.ok() ? 'smooth' : 'auto' });
+  if (!opts.noScroll) active.link.scrollIntoView({ block: 'nearest', behavior: M.ok() && !quick ? 'smooth' : 'auto' });
   if (!active.cmd) preconnect(target(active.d, active.matchV).url);
   if (!opts.noURL) syncURL();
 }
@@ -552,17 +555,14 @@ F.openTool = function (r, v, mode, fromEl) {
   plateSeal.innerHTML = F.seal(d);
   if (!M.ok()) { location.href = dest; armPlateGuard(); return; }
   lastFrom = insetFor((fromEl || r.link).getBoundingClientRect());
-  var items = Array.prototype.slice.call(listEl.querySelectorAll('.row-link, .band'));
-  var pivot = items.indexOf(r.link), st = items.length > 1 ? 110 / (items.length - 1) : 0;
-  items.forEach(function (n, i) { n.style.setProperty('--stagger', Math.abs(i - (pivot < 0 ? 0 : pivot)) * st); });
   indexEl.classList.add('is-committing');
   plateFill.style.clipPath = lastFrom;
   plateEl.classList.add('is-live');
   var gone = false, go = function () { if (gone) return; gone = true; location.href = dest; armPlateGuard(); };
-  var a = plateFill.animate([{ clipPath: lastFrom }, { clipPath: FULL }], { duration: 320, easing: M.EASE_OUT, fill: 'forwards' });
-  plateTitle.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: 120, easing: M.EASE_OUT, fill: 'both' });
-  a.finished.then(go, go);
-  setTimeout(go, 380);
+  plateFill.animate([{ clipPath: lastFrom }, { clipPath: FULL }], { duration: 260, easing: M.EASE_OUT, fill: 'forwards' });
+  plateTitle.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 180, delay: 50, easing: M.EASE_OUT, fill: 'both' });
+  requestAnimationFrame(go);
+  setTimeout(go, 60);
 };
 function resetPlate() {
   clearTimeout(plateGuard);
@@ -571,7 +571,6 @@ function resetPlate() {
   plateTitle.getAnimations().forEach(function (a) { a.cancel(); });
   plateFill.style.clipPath = '';
   indexEl.classList.remove('is-committing');
-  listEl.querySelectorAll('.row-link, .band').forEach(function (n) { n.style.removeProperty('--stagger'); });
   committing = false;
 }
 addEventListener('pageshow', function (e) {
@@ -579,7 +578,7 @@ addEventListener('pageshow', function (e) {
   indexEl.classList.remove('is-committing');
   plateTitle.getAnimations().forEach(function (a) { a.cancel(); });
   plateTitle.style.opacity = '0';
-  var back = plateFill.animate([{ clipPath: FULL }, { clipPath: lastFrom }], { duration: 260, easing: M.EASE_OUT, fill: 'forwards' });
+  var back = plateFill.animate([{ clipPath: FULL }, { clipPath: lastFrom }], { duration: 220, easing: M.EASE_OUT, fill: 'forwards' });
   var fin = function () { plateTitle.style.opacity = ''; resetPlate(); };
   back.finished.then(fin, fin);
   F.renderTabs(); F.render({ instant: true });
@@ -628,16 +627,16 @@ F.themeSwitch = function (fn, origin) {
   var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   var t = document.startViewTransition(fn);
   t.ready.then(function () {
-    root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 760, easing: M.GLIDE, pseudoElement: '::view-transition-new(root)' });
+    root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 340, easing: M.EASE_OUT, pseudoElement: '::view-transition-new(root)' });
   }, function () {});
 };
 F.fadeSwap = function (fn) {
   if (!M.ok()) { fn(); return; }
-  var out = indexEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' });
+  var out = indexEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'forwards' });
   out.finished.then(function () {
     fn();
     out.cancel();
-    indexEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+    indexEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, easing: 'ease-out' });
   }, function () { fn(); });
 };
 
@@ -670,7 +669,7 @@ F.toast = function (msg, actLabel, actFn, ms) {
     if (toastAnim) { toastAnim.cancel(); toastAnim = null; }
     build();
     toastEl.classList.add('is-visible');
-    if (M.ok()) toastAnim = toastBody.animate([{ opacity: 0, transform: 'translateY(20px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 640, easing: M.SPRING });
+    if (M.ok()) toastAnim = toastBody.animate([{ opacity: 0, transform: 'translateY(14px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: M.SPRING });
     toastShown = true;
   }
   toastT = setTimeout(toastHide, dur);

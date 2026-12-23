@@ -1,5 +1,22 @@
 # Changelog
 
+## 9.1 — 2026-12-23
+
+### Added
+- Context menu at the pointer for tools and for the page, with keyboard support and press-drag-release.
+- Picture previews in settings, and folds for My links, Data and Preferences.
+
+### Changed
+- Opening a tool starts navigation on the next frame. It used to wait for a 320 ms animation.
+- Shorter motion throughout: interface transitions 90–210 ms, card moves 320 ms, theme change 340 ms.
+- Sliding highlights animate `transform` only, not width and height.
+- Sheets reverse from where they are when reopened or closed mid-movement.
+- Holding an arrow key scrolls instantly instead of queueing smooth scrolls.
+- Artwork layers lift separately on hover and flatten on press.
+
+### Kept
+- Layout, search code, storage keys, shortcuts and `fihrist.json`.
+
 ## 8.0 — 2026-12-23
 
 ### Added
