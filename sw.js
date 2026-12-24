@@ -1,5 +1,5 @@
 'use strict';
-var VERSION = 'fihrist-shell-b1e723dcb5';
+var VERSION = 'fihrist-shell-80c7999e4d';
 var SHELL = ['index.html', 'manifest.webmanifest', 'css/tokens.css', 'css/app.css', 'css/stage.css', 'css/feel.css', 'js/data.js', 'js/core.js', 'js/glyphs.js', 'js/strings.js', 'js/motion.js', 'js/app.js', 'js/spine.js', 'js/palette.js', 'js/menu.js', 'js/ui.js', 'js/qr.js', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-180.png', 'js/xlsx.js', 'js/mine-core.js', 'js/mine-ui.js', 'templates/fihrist-links-template.xlsx', 'templates/fihrist-links-template.csv', 'fonts/amiri-ar-400.woff2', 'fonts/amiri-la-400.woff2', 'fonts/readex-ar.woff2', 'fonts/readex-la.woff2', 'fonts/plex-mono-400.woff2'];
 
 self.addEventListener('install', function (e) {

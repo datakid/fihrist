@@ -1,7 +1,7 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 19,
+  "revision": 20,
   "updated": "2026-12-24",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
@@ -229,9 +229,13 @@
     { "id": "adad", "group": "print", "pigment": "malachite", "url": "https://visit-tracker-xi.vercel.app/", "since": "2026-10-07",
       "ar": "عدّاد", "en": "Adad", "dar": "حساب بدلات المرور وإصدار كشوف PDF", "den": "Visit allowances from Excel, with PDF statements",
       "aliases": ["adad", "addad", "aadad", "visit tracker", "visit allowance", "allowances", "badalat", "badalat el-moror", "intiqalat", "moror", "kashf", "عداد", "بدلات", "انتقالات", "مرور", "كشوف"] },
-    { "id": "font-maker", "group": "print", "pigment": "tyrian", "url": "https://simple-font-maker.vercel.app/", "since": "2026-10-17",
+    { "id": "font-maker", "group": "print", "pigment": "tyrian", "since": "2026-10-17",
       "ar": "صانع الخطوط", "en": "Font Maker", "dar": "تحويل خط اليد إلى خط", "den": "Turn your handwriting into a font",
-      "aliases": ["sane3 el-khotot", "font", "fonts", "font maker", "handwriting", "handwriting font", "khat", "khat yad", "khotot", "خط", "خط يد", "خط اليد", "خطوط"] },
+      "aliases": ["sane3 el-khotot", "font", "fonts", "font maker", "handwriting", "handwriting font", "khat", "khat yad", "khotot", "خط", "خط يد", "خط اليد", "خطوط"], "def": 0,
+      "variants": [
+        { "id": "main", "ar": "الرئيسي", "en": "Main", "aliases": ["simple font maker"], "url": "https://simple-font-maker.vercel.app/" },
+        { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["inkwell", "inkwell lite", "lite", "light", "khafif", "خفيف", "مبسط"], "url": "https://inkwell-lite.vercel.app/" }
+      ] },
     { "id": "letters", "group": "print", "pigment": "orpiment", "url": "https://letters-kohl.vercel.app/", "since": "2026-10-22",
       "ar": "خطابات", "en": "Letters", "dar": "تحليل بيانات الخطابات حسب الجهة والمستخدم", "den": "Letters analysis by entity and user",
       "aliases": ["khetabat", "khitabat", "khetab", "letters", "letter", "gawabat", "jawabat", "print", "tebaa", "خطابات", "خطاب", "جوابات"] },
