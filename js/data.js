@@ -1,7 +1,7 @@
 window.FIHRIST_SEED = {
   "format": "fihrist/5",
-  "revision": 18,
-  "updated": "2026-12-22",
+  "revision": 19,
+  "updated": "2026-12-24",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
     { "id": "tools", "ar": "الأدوات", "en": "Tools", "icon": "calc" },
@@ -71,7 +71,8 @@ window.FIHRIST_SEED = {
       "aliases": ["roi", "aid al-istithmar", "return on investment"], "def": 0,
       "variants": [
         { "id": "express", "ar": "السريع", "en": "Express", "aliases": ["sare3", "saree3", "quick"], "url": "https://roi-calc-express.vercel.app/" },
-        { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "complete"], "url": "https://roi-calculator-eight-omega.vercel.app/" }
+        { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "complete"], "url": "https://roi-calculator-eight-omega.vercel.app/" },
+        { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["lite", "light", "khafif", "quick return", "خفيف", "مبسط"], "url": "https://roi-calc-lite.vercel.app/" }
       ] },
     { "id": "survival-mirror", "group": "tools", "pigment": "malachite", "url": "https://survival-mirror.vercel.app/", "since": "2026-08-25",
       "ar": "منحنى البقاء", "en": "Survival Mirror", "dar": "تقدير منحنى البقاء الشخصي", "den": "Personal survival-curve estimate",
