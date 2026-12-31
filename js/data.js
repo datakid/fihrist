@@ -1,7 +1,7 @@
 window.FIHRIST_SEED = {
   "format": "fihrist/5",
-  "revision": 20,
-  "updated": "2026-12-24",
+  "revision": 21,
+  "updated": "2026-12-31",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
     { "id": "tools", "ar": "الأدوات", "en": "Tools", "icon": "calc" },
@@ -27,9 +27,13 @@ window.FIHRIST_SEED = {
         { "id": "main", "ar": "الرئيسي", "en": "Main", "url": "https://lx-parser.vercel.app/" },
         { "id": "alt", "ar": "بديل", "en": "Alt", "url": "https://simpledashboard21.netlify.app/" }
       ] },
-    { "id": "workspace", "group": "core", "pigment": "tyrian", "url": "https://desktop-ru4x.vercel.app/",
-      "ar": "مجموعات دوائية", "en": "Workspace", "dar": "مساحة عمل المجموعات الدوائية", "den": "Drug-group workspace",
-      "aliases": ["majmoat dawaeya", "drug groups", "majmoaat"] },
+    { "id": "workspace", "group": "core", "pigment": "tyrian",
+      "ar": "مساحة العمل", "en": "Workspace", "dar": "المجموعات الدوائية وأكثر", "den": "Drug groups and more",
+      "aliases": ["majmoat dawaeya", "drug groups", "majmoaat", "مجموعات دوائية"], "def": 0,
+      "variants": [
+        { "id": "lite", "ar": "مبسّط", "en": "Lite", "aliases": ["khafif", "خفيف"], "url": "https://desktop-ru4x.vercel.app/" },
+        { "id": "full", "ar": "الكامل", "en": "Full", "aliases": ["kamel", "linkbench"], "url": "https://linkexpress2.vercel.app/" }
+      ] },
     { "id": "drug-list", "group": "core", "pigment": "lapis",
       "ar": "قائمة الأدوية", "en": "Drug List", "dar": "قائمة الأدوية القابلة للبحث", "den": "Searchable master drug list",
       "aliases": ["listet el-adwia", "لستة الادوية", "adwia", "list"], "def": 0,
@@ -226,8 +230,8 @@ window.FIHRIST_SEED = {
       "ar": "خيط", "en": "Thread", "dar": "جزء من أدوات الطباعة", "den": "Part of the print toolset",
       "aliases": ["khait", "thread", "kheit", "print", "tebaa"] },
     { "id": "adad", "group": "print", "pigment": "malachite", "url": "https://visit-tracker-xi.vercel.app/", "since": "2026-10-07",
-      "ar": "عدّاد", "en": "Adad", "dar": "حساب بدلات المرور وإصدار كشوف PDF", "den": "Visit allowances from Excel, with PDF statements",
-      "aliases": ["adad", "addad", "aadad", "visit tracker", "visit allowance", "allowances", "badalat", "badalat el-moror", "intiqalat", "moror", "kashf", "عداد", "بدلات", "انتقالات", "مرور", "كشوف"] },
+      "ar": "أموال", "en": "Amwal", "dar": "حساب بدلات المرور وإصدار كشوف PDF", "den": "Visit allowances from Excel, with PDF statements",
+      "aliases": ["amwal", "amwaal", "أموال", "اموال", "adad", "addad", "aadad", "visit tracker", "visit allowance", "allowances", "badalat", "badalat el-moror", "intiqalat", "moror", "kashf", "عداد", "بدلات", "انتقالات", "مرور", "كشوف"] },
     { "id": "font-maker", "group": "print", "pigment": "tyrian", "since": "2026-10-17",
       "ar": "صانع الخطوط", "en": "Font Maker", "dar": "تحويل خط اليد إلى خط", "den": "Turn your handwriting into a font",
       "aliases": ["sane3 el-khotot", "font", "fonts", "font maker", "handwriting", "handwriting font", "khat", "khat yad", "khotot", "خط", "خط يد", "خط اليد", "خطوط"], "def": 0,
