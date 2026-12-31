@@ -79,10 +79,20 @@ function letterOf(d) {
 }
 function wrap(cls, inner) { return '<svg class="sl' + (cls ? ' ' + cls : '') + '" viewBox="0 0 64 64" aria-hidden="true">' + inner + '</svg>'; }
 
+var ART = Object.create(null);
+'adad basic-cover bayan bitshelf criteria-builder--meridian criteria-builder--rubric criteria-builder--waymark dafter--alt dafter--main draw drug-list--alt drug-list--free drug-list--full entity-tracker--alt entity-tracker--main font-maker--lite font-maker--main gitlift--gitlift gitlift--gitpush gitlink harvest-studio id-dates--contacts id-dates--id index-builder lawha ledger-form--alt ledger-form--folio ledger-form--main letters masar mishwar--lite mishwar--main one-api paid-calculator--alt paid-calculator--main parser--alt parser--main pattern-recognition--alt pattern-recognition--lens pattern-recognition--lite pillbug--bugvert pillbug--pillbug plan-maker--alt plan-maker--full platen power-query-manager--desktop power-query-manager--main power-query-manager--seam prep--duckbench prep--floe prep--prep protocols qisma-mizan--mizan qisma-mizan--qisma randomizer--full randomizer--lite reaction-time--full reaction-time--lite roi--express roi--full roi--lite solver--alt solver--main store survival-mirror tacit text-tools--text text-tools--weft thread to-do typing-practice vercraft workspace zombiedash'.split(' ').forEach(function (k) { ART[k] = 1; });
+function artKey(d) {
+  var v = d.variants || [], first = v[d.def || 0], list = (first ? [d.id + '--' + first.id] : []).concat(d.id, v.map(function (x) { return d.id + '--' + x.id; }));
+  for (var i = 0; i < list.length; i++) if (ART[list[i]]) return list[i];
+  return '';
+}
+
 F.glyphNames = Object.keys(G);
-F.sealKey = function (d) { var g = own(d); return g ? 'g:' + g : 'm:' + letterOf(d); };
+F.sealKey = function (d) { var k = artKey(d); if (k) return 'a:' + k; var g = own(d); return g ? 'g:' + g : 'm:' + letterOf(d); };
 F.seal = function (d, cls) {
   var g = own(d), tone = 'pg-' + (d.pigment || 'indigo') + (cls ? ' ' + cls : ''), l;
+  var k = artKey(d);
+  if (k) return wrap(tone + ' sl--art', '<image href="icons/tools/' + k + '.svg" width="64" height="64"/>');
   if (g) return wrap(tone, art(g));
   l = letterOf(d);
   return wrap(tone, layer('bo38 27 19') + layer('ao28 36 20') + (l ? '<text class="sl__t" x="28" y="' + (/[\u0600-\u06FF]/.test(l) ? 43 : 46) + '" text-anchor="middle">' + l + '</text>' : '') + layer('cd49 47 6'));
