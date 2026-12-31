@@ -34,6 +34,7 @@ input:focus-visible{outline:none}
 .brand{display:flex;align-items:center;gap:1rem;min-width:0}
 
 .sl{--sl-bg:color-mix(in srgb,var(--pigment) var(--sl-mix),var(--surface));--sl-ln:color-mix(in srgb,var(--pigment) var(--sl-pig),#f8f5ec);display:block;inline-size:100%;block-size:100%;color:var(--sl-ln)}
+.sl.sl--art{background:none;border:0;box-shadow:none;-webkit-mask:none;mask:none;clip-path:none}
 .sl__bg{fill:var(--sl-bg)}
 .sl__rim{fill:none;stroke:#fff;stroke-opacity:.16;stroke-width:1.5}
 .sl__ln{fill:none;stroke:var(--sl-ln);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
