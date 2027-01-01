@@ -1,7 +1,7 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 25,
+  "revision": 26,
   "updated": "2026-12-31",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
@@ -152,9 +152,13 @@
         { "id": "desktop", "ar": "كوين ديسكتوب", "en": "Quion Desktop", "dar": "حزمة سطح المكتب لـ DAX وM وVBA", "den": "Desktop suite for DAX, M and VBA", "aliases": ["quion launcher", "desktop", "dax", "vba", "m", "macro", "power bi", "سطح المكتب", "داكس", "ماكرو"], "url": "https://quion-launcher.vercel.app/", "repo": "datakid/Quoin-launcher" }
       ] },
     {"id": "seam", "group": "data", "pigment": "lapis", "url": "https://seam-pink.vercel.app/", "repo": "datakid/seam", "ar": "إصلاح إكسل", "en": "Excel Repair", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "سيم", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"]},
-    { "id": "draw", "group": "data", "pigment": "tyrian", "url": "https://draw-gold.vercel.app/", "repo": "datakid/draw", "since": "2026-09-18",
+    { "id": "draw", "group": "data", "pigment": "tyrian", "since": "2026-09-18", "def": 0,
       "ar": "الرسم البياني", "en": "Draw", "dar": "أداة رسم المخططات", "den": "Charts and diagram tool",
-      "aliases": ["rasm bayani", "rasm", "draw", "chart", "rasm bayan"] },
+      "aliases": ["rasm bayani", "rasm", "draw", "chart", "rasm bayan"],
+      "variants": [
+        { "id": "main", "ar": "الرئيسي", "en": "Main", "url": "https://draw-gold.vercel.app/", "repo": "datakid/draw" },
+        { "id": "alt", "ar": "بديل", "en": "Alt", "url": "https://bloody-dashboard.vercel.app/", "repo": "datakid/bloody-dashboard" }
+      ] },
     { "id": "solver", "group": "data", "pigment": "indigo", "since": "2026-09-26",
       "ar": "حل المعادلات", "en": "Solver", "dar": "حل المعادلات والمسائل الحسابية", "den": "Equation solver",
       "aliases": ["hal el-moadalat", "solver", "equations", "moadla"], "def": 0,
