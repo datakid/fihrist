@@ -211,6 +211,7 @@ function toolSheet(r) {
   linkEl(tiles, 'tile', s.newTab, 'ext', dest, openLinkHandler(r, true));
   tile(tiles, F.isPinned(d.id) ? s.unpin : s.pin, 'pin', function () { F.closeSheet(); F.togglePin(r); });
   tile(tiles, s.copy, 'copy', function () { F.closeSheet(); F.copyUrl(r); });
+  if (F.target(d, r.matchV).repo) linkEl(tiles, 'tile', s.srcCode, 'code', F.repoUrl(F.target(d, r.matchV).repo), function () {}).target = '_blank';
   if (d.mine) {
     tile(tiles, s.mineEdit, 'pen', function () { F.closeSheet(); A.mine('edit', d.id); });
     tile(tiles, s.mineDel, 'erase', function () { F.closeSheet(); A.mine('remove', d.id); });

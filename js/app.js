@@ -74,7 +74,7 @@ F.vOf = function (d, id) {
 };
 F.target = function (d, v) {
   v = v || F.curVariant(d);
-  return v ? { url: v.url, host: v.host, v: v, closed: !!(d.closed || v.closed) } : { url: d.url, host: d.host, v: null, closed: !!d.closed };
+  return v ? { url: v.url, host: v.host, repo: v.repo, v: v, closed: !!(d.closed || v.closed) } : { url: d.url, host: d.host, repo: d.repo, v: null, closed: !!d.closed };
 };
 var target = F.target;
 F.hrefOf = function (d, v) {
@@ -592,6 +592,7 @@ F.copyText = function (text, msg) {
   };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fb); else fb();
 };
+F.openSource = function (repo) { if (repo) window.open(F.repoUrl(repo), '_blank', 'noopener'); else F.toast(F.T().noSource); };
 F.copyUrl = function (r) { F.copyText(target(r.d, r.matchV).url); };
 F.togglePin = function (r, silent) {
   var id = r.d.id, i = store.pins.indexOf(id), was = i !== -1;

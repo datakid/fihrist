@@ -151,7 +151,7 @@ F.validate = function (doc) {
         if (vids[vid]) throw new Error(where + ': duplicate variant id "' + vid + '"');
         if (!isUrl(str(v.url))) throw new Error(where + ': variant "' + vid + '" has an invalid url');
         vids[vid] = 1;
-        return { id: vid, ar: str(v.ar), en: str(v.en), url: str(v.url), dar: str(v.dar), den: str(v.den),
+        return { id: vid, ar: str(v.ar), en: str(v.en), url: str(v.url), repo: repoOf(v.repo), dar: str(v.dar), den: str(v.den),
           aliases: Array.isArray(v.aliases) ? v.aliases.filter(function (a) { return typeof a === 'string' && a.trim(); }) : [], closed: !!v.closed };
       });
       var di = Math.floor(Number(t.def));
@@ -159,6 +159,7 @@ F.validate = function (doc) {
     } else {
       if (!isUrl(str(t.url))) throw new Error(where + ': needs a valid "url" or "variants"');
       o.url = str(t.url);
+      o.repo = repoOf(t.repo);
     }
     out.tools.push(o);
   });
@@ -177,10 +178,10 @@ F.serialize = function (doc) {
   function line(o) { return '{ ' + Object.keys(o).map(function (k) { return JSON.stringify(k) + ': ' + val(o[k]); }).join(', ') + ' }'; }
   var groups = doc.groups.map(function (g) { return '    ' + line(pick(g, ['id', 'ar', 'en', 'icon'])); });
   var tools = doc.tools.map(function (t) {
-    var o = pick(t, ['id', 'group', 'pigment', 'glyph', 'closed', 'url', 'since', 'kbd', 'ar', 'en', 'dar', 'den', 'aliases', 'tags']);
+    var o = pick(t, ['id', 'group', 'pigment', 'glyph', 'closed', 'url', 'repo', 'since', 'kbd', 'ar', 'en', 'dar', 'den', 'aliases', 'tags']);
     if (!t.variants) return '    ' + line(o);
     o.def = t.def || 0;
-    var vs = t.variants.map(function (v) { return '        ' + line(pick(v, ['id', 'ar', 'en', 'dar', 'den', 'aliases', 'closed', 'url'])); });
+    var vs = t.variants.map(function (v) { return '        ' + line(pick(v, ['id', 'ar', 'en', 'dar', 'den', 'aliases', 'closed', 'url', 'repo'])); });
     return '    ' + line(o).slice(0, -2) + ',\n      "variants": [\n' + vs.join(',\n') + '\n      ] }';
   });
   return '{\n' +
@@ -217,6 +218,9 @@ F.fetchRemote = function () {
 };
 
 var HOST_FAST = /^https?:\/\/([a-z0-9][a-z0-9.-]*)(?:[\/?#]|$)/i;
+function repoOf(s) { s = typeof s === 'string' ? s.trim() : ''; return /^[\w.-]+\/[\w.-]+$/.test(s) ? s : ''; }
+function covered(repo, host) { return String(host || '').indexOf(repo.split('/')[1].toLowerCase()) === 0; }
+F.repoUrl = function (s) { return 'https://github.com/' + s; };
 F.hostOf = function (u) {
   if (typeof URL === 'undefined') return u;
   var m = HOST_FAST.exec(u);
@@ -374,12 +378,14 @@ F.buildIdx = function (d, g) {
   (d.tags || []).forEach(function (a) { push('tag', null, a, W_TG); });
   if (g) { push('group', 'ar', g.ar, W_GR); push('group', 'en', g.en, W_GR); }
   if (d.host) push('host', null, d.host, W_HO);
+  if (d.repo && !covered(d.repo, d.host)) push('repo', null, d.repo.split('/')[1], W_HO);
   (d.variants || []).forEach(function (v) {
     push('variant', 'ar', v.ar, W_VA, v.id); push('variant', 'en', v.en, W_VE, v.id);
     (v.aliases || []).forEach(function (a) { push('valias', null, a, W_VL, v.id); });
     if (!/^v\d+$/.test(v.id) && v.id.replace(/-/g, ' ') !== v.en.toLowerCase()) push('vid', null, v.id, W_VI, v.id);
     if (v.en.toLowerCase() === v.id && VSYN.hasOwnProperty(v.id)) VSYN[v.id].forEach(function (s) { push('vsyn', null, s, W_VS, v.id); });
     push('host', null, String(v.host || '').split('.')[0], W_HO, v.id);
+    if (v.repo && !covered(v.repo, v.host)) push('repo', null, v.repo.split('/')[1], W_HO, v.id);
     push('desc', 'ar', v.dar, W_DA, v.id); push('desc', 'en', v.den, W_DE, v.id);
   });
   return f;
@@ -711,7 +717,7 @@ function tokField(tok, f) {
 function shown(f, d, v, sv, lang) {
   if (f.kind === 'title') return f.lang === lang;
   if (f.kind === 'variant') return f.lang === lang && !!v && f.vid === v.id;
-  if (f.kind === 'host') return f.vid ? !!v && f.vid === v.id : !d.variants;
+  if (f.kind === 'host' || f.kind === 'repo') return f.vid ? !!v && f.vid === v.id : !d.variants;
   if (f.kind === 'desc') {
     if (f.lang !== lang) return false;
     if (f.vid) return !!v && f.vid === v.id;
@@ -1055,6 +1061,13 @@ function urlTargets(ix) {
     if (d.url) { var u = normUrl(d.url); out.push({ di: di, vid: null, u: u, label: u.split(/[.\/]/)[0], parts: urlParts(u), host: u.split('/')[0] }); }
     (d.variants || []).forEach(function (v) { var u = normUrl(v.url); out.push({ di: di, vid: v.id, u: u, label: u.split(/[.\/]/)[0], parts: urlParts(u), host: u.split('/')[0] }); });
   });
+  ix.tools.forEach(function (d, di) {
+    (d.variants || [d]).forEach(function (v) {
+      if (!v.repo) return;
+      var name = v.repo.split('/')[1].toLowerCase();
+      out.push({ di: di, vid: d.variants ? v.id : null, u: 'github.com/' + v.repo.toLowerCase(), label: name, parts: urlParts(name), host: 'github.com' });
+    });
+  });
   ix.targets = out;
   return out;
 }
@@ -1257,6 +1270,7 @@ F.ICON = {
   reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   sync: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  code: '<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>',
   erase: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   pen: '<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l4 4"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',

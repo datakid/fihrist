@@ -175,6 +175,7 @@ function toolMenu(r, v, at) {
     { sep: true },
     { label: F.isPinned(d.id) ? s.unpin : s.pin, icon: 'pin', kbd: '⌥P', run: function () { F.togglePin(r); } },
     { label: s.copy, icon: 'copy', kbd: '⌥C', run: function () { F.copyText(tg().url); } },
+    { label: s.srcCode, icon: 'code', off: !tg().repo && !(d.variants || []).some(function (x) { return x.repo; }), run: function () { F.openSource(tg().repo); } },
     { label: s.qr, icon: 'qr', run: function () { keep(); F.openQR(r); } },
     { label: s.details, icon: 'doc', kbd: '⇧↵', run: function () { keep(); F.openSheet(r); } }
   );

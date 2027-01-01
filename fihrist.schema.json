@@ -247,6 +247,7 @@
         },
         "ar": { "$ref": "#/$defs/arText", "markdownDescription": "Variant label in **Arabic**", "examples": ["الرئيسي", "بديل", "الكامل", "السريع"] },
         "en": { "$ref": "#/$defs/enText", "markdownDescription": "Variant label in **English**", "examples": ["Main", "Alt", "Full", "Express"] },
+        "repo": { "type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$", "markdownDescription": "GitHub repository as owner/name" },
         "url": { "$ref": "#/$defs/url", "markdownDescription": "### Link · الرابط\n\nWhere this variant opens." },
         "dar": { "$ref": "#/$defs/arText", "markdownDescription": "Optional **Arabic** description shown when this variant is selected." },
         "den": { "$ref": "#/$defs/enText", "markdownDescription": "Optional **English** description shown when this variant is selected." },
@@ -340,6 +341,7 @@
           "default": false,
           "markdownDescription": "### Closed · مغلق\n\nKeeps the tool listed with a **Closed** pill and a dimmed title."
         },
+        "repo": { "type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$", "markdownDescription": "GitHub repository as owner/name" },
         "url": {
           "$ref": "#/$defs/url",
           "markdownDescription": "### Link · الرابط\n\nWhere the tool opens. Use this **or** `variants`, not both."
@@ -362,6 +364,7 @@
       "if": { "required": ["variants"] },
       "then": {
         "properties": {
+          "repo": { "type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$", "markdownDescription": "GitHub repository as owner/name" },
           "url": { "not": {}, "errorMessage": "This tool has variants, so the link belongs on each variant. Remove \"url\"." }
         }
       },
