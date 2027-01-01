@@ -1,7 +1,7 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 22,
+  "revision": 23,
   "updated": "2026-12-31",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
@@ -89,13 +89,6 @@
         { "id": "mizan", "ar": "ميزان", "en": "Mizan", "url": "https://m-izan.vercel.app/" },
         { "id": "qisma", "ar": "قسمة", "en": "Qisma", "aliases": ["shareholders"], "url": "https://shareholders-coral.vercel.app/" }
       ] },
-    { "id": "solver", "group": "tools", "pigment": "indigo", "since": "2026-09-26",
-      "ar": "حل المعادلات", "en": "Solver", "dar": "حل المعادلات والمسائل الحسابية", "den": "Equation solver",
-      "aliases": ["hal el-moadalat", "solver", "equations", "moadla"], "def": 0,
-      "variants": [
-        { "id": "main", "ar": "بيرفكت سيل", "en": "Perfect Cell", "aliases": ["perfect cell", "perfectcell", "cell", "main"], "url": "https://perfect-cell-tau.vercel.app/" },
-        { "id": "alt", "ar": "نادير", "en": "Nadir", "aliases": ["nadir", "alt"], "url": "https://solver-clone.vercel.app/" }
-      ] },
     { "id": "plan-maker", "group": "tools", "pigment": "tyrian", "since": "2026-08-30",
       "ar": "الخطة", "en": "Planner", "dar": "توليد خطة مرور دورية", "den": "Recurring visit schedule",
       "aliases": ["el-khetta", "khetta", "plan", "kheta"], "def": 0,
@@ -156,12 +149,19 @@
       "aliases": ["pq", "power query", "powerquery", "power query manager", "excel tools", "quion", "quoin", "queries", "m language", "باور كويري", "استعلامات", "أدوات إكسل", "ادوات اكسل", "كوين"], "def": 0,
       "variants": [
         { "id": "main", "ar": "كوين ويب", "en": "Quion Web", "dar": "عارض ومدير Power Query في المتصفح", "den": "Power Query viewer and manager in the browser", "aliases": ["quion", "quoin", "power query manager", "main", "كوين", "الرئيسي"], "url": "https://power-query-manager.vercel.app/" },
-        { "id": "desktop", "ar": "كوين ديسكتوب", "en": "Quion Desktop", "dar": "حزمة سطح المكتب لـ DAX وM وVBA", "den": "Desktop suite for DAX, M and VBA", "aliases": ["quion launcher", "desktop", "dax", "vba", "m", "macro", "power bi", "سطح المكتب", "داكس", "ماكرو"], "url": "https://quion-launcher.vercel.app/" },
-        { "id": "seam", "ar": "سيم", "en": "Seam", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"], "url": "https://seam-pink.vercel.app/" }
+        { "id": "desktop", "ar": "كوين ديسكتوب", "en": "Quion Desktop", "dar": "حزمة سطح المكتب لـ DAX وM وVBA", "den": "Desktop suite for DAX, M and VBA", "aliases": ["quion launcher", "desktop", "dax", "vba", "m", "macro", "power bi", "سطح المكتب", "داكس", "ماكرو"], "url": "https://quion-launcher.vercel.app/" }
       ] },
+    {"id": "seam", "group": "data", "pigment": "lapis", "url": "https://seam-pink.vercel.app/", "ar": "إصلاح إكسل", "en": "Excel Repair", "dar": "إصلاح ملفات وورد وإكسل وباوربوينت التالفة", "den": "Repair damaged Word, Excel and PowerPoint files", "aliases": ["seam", "سيم", "repair", "fix", "damaged", "corrupt", "corrupted", "office", "excel", "word", "powerpoint", "ismalah", "islah", "إصلاح", "اصلاح", "تالف", "تالفة", "ملف تالف", "أوفيس", "اكسل", "إكسل"]},
     { "id": "draw", "group": "data", "pigment": "tyrian", "url": "https://draw-gold.vercel.app/", "since": "2026-09-18",
       "ar": "الرسم البياني", "en": "Draw", "dar": "أداة رسم المخططات", "den": "Charts and diagram tool",
       "aliases": ["rasm bayani", "rasm", "draw", "chart", "rasm bayan"] },
+    { "id": "solver", "group": "data", "pigment": "indigo", "since": "2026-09-26",
+      "ar": "حل المعادلات", "en": "Solver", "dar": "حل المعادلات والمسائل الحسابية", "den": "Equation solver",
+      "aliases": ["hal el-moadalat", "solver", "equations", "moadla"], "def": 0,
+      "variants": [
+        { "id": "main", "ar": "بيرفكت سيل", "en": "Perfect Cell", "aliases": ["perfect cell", "perfectcell", "cell", "main"], "url": "https://perfect-cell-tau.vercel.app/" },
+        { "id": "alt", "ar": "نادير", "en": "Nadir", "aliases": ["nadir", "alt"], "url": "https://solver-clone.vercel.app/" }
+      ] },
     { "id": "lawha", "group": "print", "pigment": "lapis", "url": "https://lawha-umber.vercel.app/", "since": "2026-12-18",
       "ar": "لوحة", "en": "Lawha", "dar": "تحويل النص إلى مستندات وجداول وشرائح وPDF", "den": "Turn text into documents, spreadsheets, slides and PDF",
       "aliases": ["lawha", "lawhah", "louha", "text to files", "converter", "docx", "pptx", "slides", "لوحة", "تحويل النص", "مستند", "شرائح", "print", "tebaa"] },
