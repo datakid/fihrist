@@ -1,7 +1,7 @@
 {
   "$schema": "./fihrist.schema.json",
   "format": "fihrist/5",
-  "revision": 24,
+  "revision": 25,
   "updated": "2026-12-31",
   "groups": [
     { "id": "core", "ar": "الأساسية", "en": "Core", "icon": "layers" },
@@ -27,7 +27,7 @@
       "aliases": ["kharegy 0", "mohalel", "khargy 0", "خارجي", "parser", "dashboard"], "def": 0,
       "variants": [
         { "id": "main", "ar": "الرئيسي", "en": "Main", "url": "https://lx-parser.vercel.app/", "repo": "datakid/lx-parser" },
-        { "id": "alt", "ar": "بديل", "en": "Alt", "url": "https://simpledashboard21.netlify.app/" }
+        { "id": "alt", "ar": "بديل", "en": "Alt", "url": "https://simpledashboard21.netlify.app/", "repo": "datakid/database" }
       ] },
     { "id": "workspace", "group": "core", "pigment": "tyrian",
       "ar": "مساحة العمل", "en": "Workspace", "dar": "المجموعات الدوائية وأكثر", "den": "Drug groups and more",
@@ -51,7 +51,7 @@
         { "id": "main", "ar": "الرئيسي", "en": "Main", "url": "https://newlist-eta.vercel.app/", "repo": "datakid/paid-list-calc-3" },
         { "id": "alt", "ar": "دليل قرار 460", "en": "Daleel 460", "dar": "بيان باسعار الخدمات بقرار 460", "den": "Service price statement under Decision 460", "aliases": ["dalil", "qarar 460", "decision 460", "asaar", "اسعار الخدمات"], "url": "https://460-prices.vercel.app/", "repo": "nickburser122/Daleel" }
       ] },
-    { "id": "protocols", "group": "core", "pigment": "orpiment", "url": "https://strong-snickerdoodle-02a92f.netlify.app/",
+    { "id": "protocols", "group": "core", "pigment": "orpiment", "url": "https://strong-snickerdoodle-02a92f.netlify.app/#p=1",
       "ar": "بروتوكولات الصرف", "en": "Protocols", "dar": "مرجع بروتوكولات الصرف", "den": "Dispensing protocol reference",
       "aliases": ["brotokolat el-sarf", "sarf", "dispensing"] },
     { "id": "index-builder", "group": "core", "pigment": "indigo", "url": "https://lx-index.vercel.app/", "repo": "datakid/lx-index", "since": "2026-08-11",
